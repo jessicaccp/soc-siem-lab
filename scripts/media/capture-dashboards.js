@@ -22,6 +22,7 @@ const VIEWS = [
   ['06-vis-top-ips-origem', `${BASE}/app/visualize#/edit/soc-top-ips-origem${TIME}`, ['IPs']],
   ['07-vis-eventos-por-agente', `${BASE}/app/visualize#/edit/soc-eventos-por-agente${TIME}`, ['agente']],
   ['08-vis-linha-do-tempo', `${BASE}/app/visualize#/edit/soc-linha-do-tempo${TIME}`, ['tempo']],
+  ['09-dashboard-soc', `${BASE}/app/dashboards#/view/soc-projeto${TIME}`, ['SOC: Projeto']],
 ];
 
 (async () => {

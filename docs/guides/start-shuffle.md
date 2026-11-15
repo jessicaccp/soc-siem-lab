@@ -8,7 +8,7 @@ Subir o Shuffle standalone na máquina SOC: UI em `http://localhost:3001`, API e
 
 - Docker CE com o plugin Compose (`install-docker.md`).
 - Portas 3001, 3443, 5001 e 9201 livres no host (a 9200 pertence ao indexer do Wazuh).
-- Cerca de 2,5 GB de RAM livres. O compose limita o heap do OpenSearch em 1 GB; o arquivo oficial pede 3 GB, que não cabem junto com o Wazuh (risco R4).
+- Cerca de 2 GB de RAM livres. O compose limita o heap do OpenSearch em 512 MB; o arquivo oficial pede 3 GB, que não cabem junto com o Wazuh e a VM (risco R4).
 
 ## Passos
 
@@ -119,11 +119,14 @@ Na API, `POST /api/v1/workflows` sempre cria um workflow novo, com id novo; atua
 |---|---|---|
 | `Webhook` | trigger do tipo WEBHOOK | recebe o alerta do Wazuh |
 | `parse_alert` | Shuffle Tools, `execute_python` | lê o alerta de `$exec.all_fields` e extrai `rule_id`, `level`, `description`, `srcip` e `agent` |
+| `run_active_response` | Shuffle Tools, `execute_python` | chama a API do Wazuh e dispara o AR `block-ssh` para o `srcip` |
 | `log_response` | Shuffle Tools, `repeat_back_to_me` | registra a resposta no histórico da execução |
+
+O ramo segue `parse_alert` -> `run_active_response` -> `log_response`, sempre com a condição de nível maior que 11 no primeiro salto. O nó de resposta precisa do Wazuh no ar; a API é chamada em `https://192.168.122.1:55000` com o usuário `wazuh-wui`. O procedimento completo, com o teste do bloqueio, está em `response.md`.
 
 O `parse_alert` recebe o objeto de alerta inteiro em `all_fields` e monta os campos em JSON no `print`; o `execute_python` devolve esse JSON dentro de `message`, e é por isso que as referências seguintes são `$parse_alert.message.<campo>`. O IP de origem sai de `data.srcip` (alertas de agente) ou de `data.src_ip` (alertas do Suricata), o que cobre as duas origens sem mudar o workflow.
 
-O ramo entre `parse_alert` e `log_response` tem uma condição: `$parse_alert.message.level` maior que `11`, ou seja, só segue com severidade de nível 12 ou mais. Abaixo disso o nó é marcado como `SKIPPED`, com a razão `Minimum of one branch's conditions must be correct to continue`.
+O ramo entre `parse_alert` e `run_active_response` tem uma condição: `$parse_alert.message.level` maior que `11`, ou seja, só segue com severidade de nível 12 ou mais. Abaixo disso os nós seguintes são marcados como `SKIPPED`, com a razão `Minimum of one branch's conditions must be correct to continue`.
 
 Teste do webhook, sem depender do manager:
 
@@ -145,8 +148,8 @@ O manager encaminha os alertas de nível 12 ou mais para o webhook do workflow. 
 ```xml
   <integration>
     <name>shuffle</name>
-    <hook_url>http://host.docker.internal:3001/api/v1/hooks/webhook_48805230-a71c-5b84-8668-e8b290e19ea3</hook_url>
-    <level>12</level>
+    <hook_url>http://host.docker.internal:3001/api/v1/hooks/webhook_1f36d135-fcbe-514f-b61c-b33dc7d3f1fc</hook_url>
+    <rule_id>100200,100201,100300</rule_id>
     <alert_format>json</alert_format>
   </integration>
 ```
@@ -172,7 +175,7 @@ Quais alertas acionam: os de nível 12 ou mais, hoje as regras de código malici
 ## Notas
 
 - Origem: `docker-compose.yml` do repositório [Shuffle/Shuffle](https://github.com/Shuffle/Shuffle), tag `v2.2.1`, a última estável (o `master` está em `2.3.0-rc2`). O antigo repositório `Shuffle/shuffle-docker` não existe mais. As imagens estão fixadas em `2.2.1`, inclusive a do worker usada pelo orborus.
-- Diferenças em relação ao arquivo oficial: heap do OpenSearch de 1 GB em vez de 3 GB, porta 9201 no host em vez de 9200, `SHUFFLE_SWARM_CONFIG` vindo do `.env`, o serviço `tenzir` declarado no compose em vez de criado pelo orborus e remoção dos serviços comentados (cadvisor, memcached, docker-socket-proxy).
+- Diferenças em relação ao arquivo oficial: heap do OpenSearch de 512 MB em vez de 3 GB, porta 9201 no host em vez de 9200, `SHUFFLE_SWARM_CONFIG` vindo do `.env`, o serviço `tenzir` declarado no compose em vez de criado pelo orborus e remoção dos serviços comentados (cadvisor, memcached, docker-socket-proxy).
 - O primeiro start precisa de internet: o orborus baixa a imagem do worker e o backend monta as imagens dos apps padrão (`frikky/shuffle:<app>_<versão>`), que ficam no cache do Docker e servem às execuções seguintes.
 - Trocar `SHUFFLE_DEFAULT_PASSWORD`, `SHUFFLE_DEFAULT_APIKEY` ou a senha do OpenSearch depois do primeiro start não altera o usuário já gravado no banco: nesse caso, limpar `shuffle-database/` e subir de novo.
 - O usuário administrador é criado pelo backend a partir do `.env`, sem etapa de registro por e-mail na UI.

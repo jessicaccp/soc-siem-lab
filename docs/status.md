@@ -9,10 +9,10 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 ## Resumo
 
 - Última atualização: 15/11/2026
-- Concluídas: 31 de 56
-- Semana atual: 5 (14/10/2026), dashboards
-- Pendente da semana: T32 (P1, cortada por atraso)
-- Próxima atividade: T33, preparar o acesso SSH por chave à VM vítima
+- Concluídas: 38 de 56
+- Semana atual: 6 (26/10/2026), SOAR completo
+- Pendente da semana: nenhuma
+- Próxima atividade: T39, script de demo único
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -76,16 +76,16 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T31 | Criar as visualizações do dashboard custom | P0 | done | [T31](reports/T31-custom-visualizations.md) |
 | T32 | Publicar o Grafana com painel de alertas | P1 | pendente | Cortada por atraso (P1) |
 
-## Semana 6 (26/10/2026): SOAR completo (0/6)
+## Semana 6 (26/10/2026): SOAR completo (6/6)
 
 | ID | Atividade | Prioridade | Status | Relatório |
 |---|---|---|---|---|
-| T33 | Preparar o acesso SSH por chave à VM vítima | P0 | pendente | |
-| T34 | Adicionar o nó de bloqueio real e notificação no workflow | P0 | pendente | |
-| T35 | Avaliar o Active Response do Wazuh e decidir a divisão de papéis | P0 | pendente | |
-| T36 | Configurar o Active Response escolhido | P0 | pendente | |
-| T37 | Montar e exportar o dashboard único do projeto | P0 | pendente | |
-| T38 | Testar o cenário completo de resposta | P0 | pendente | |
+| T33 | Preparar o acesso SSH por chave à VM vítima | P0 | done | [T33](reports/T33-response-access.md) |
+| T34 | Adicionar o nó de bloqueio real e notificação no workflow | P0 | done | [T34](reports/T34-response-workflow.md) |
+| T35 | Avaliar o Active Response do Wazuh e decidir a divisão de papéis | P0 | done | [T35](reports/T35-response-decision.md) |
+| T36 | Configurar o Active Response escolhido | P0 | done | [T36](reports/T36-active-response.md) |
+| T37 | Montar e exportar o dashboard único do projeto | P0 | done | [T37](reports/T37-project-dashboard.md) |
+| T38 | Testar o cenário completo de resposta | P0 | done | [T38](reports/T38-full-response-test.md) |
 
 ## Semana 7 (09/11/2026): Cenário end-to-end (0/5)
 

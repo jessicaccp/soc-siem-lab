@@ -7,6 +7,7 @@ VICTIM_IP="${VICTIM_IP:-192.168.122.50}"
 VICTIM_USER="${VICTIM_USER:-victim}"
 VICTIM_PASSWORD="${VICTIM_PASSWORD:-victim123}"
 VICTIM_SSH_KEY="${VICTIM_SSH_KEY:-$HOME/.ssh/victim_demo}"
+RESPONSE_USER="${RESPONSE_USER:-responder}"
 
 build_attacker() {
   if ! docker image inspect "$ATTACKER_IMAGE" >/dev/null 2>&1; then
@@ -23,7 +24,7 @@ run_attacker() {
 # intended weakness (T19), supplied through the ssh askpass helper.
 victim_ssh() {
   local askpass rc
-  if [ -f "$VICTIM_SSH_KEY" ]; then
+  if [ "$VICTIM_USER" = "$RESPONSE_USER" ] && [ -f "$VICTIM_SSH_KEY" ]; then
     ssh -i "$VICTIM_SSH_KEY" -o IdentitiesOnly=yes -o StrictHostKeyChecking=no \
       -o UserKnownHostsFile=/dev/null -o BatchMode=yes "$VICTIM_USER@$VICTIM_IP" "$@"
     return
@@ -38,6 +39,11 @@ victim_ssh() {
   rc=$?
   rm -f "$askpass"
   return "$rc"
+}
+
+# Runs a command on the victim as the response account, authenticated by key.
+victim_response_ssh() {
+  VICTIM_USER="$RESPONSE_USER" victim_ssh "$@"
 }
 
 # Runs a root script from stdin on the victim through sudo over ssh.
