@@ -23,6 +23,18 @@
     <group>brute_force,</group>
   </rule>
 
+  <!-- Brute force com usuário inexistente: o hydra -l ghost gera 5710, não 5760.
+       A regra built-in 5712 só alerta nível 10 depois de 8 falhas em 120 s. -->
+  <rule id="100301" level="12" frequency="5" timeframe="300" ignore="120">
+    <if_matched_sid>5710</if_matched_sid>
+    <same_source_ip />
+    <description>sshd: brute force com usuario inexistente - 5 falhas em 5 minutos - origem $(srcip)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>brute_force,</group>
+  </rule>
+
   <rule id="100310" level="12">
     <if_sid>5715</if_sid>
     <list field="srcip" lookup="address_match_key">etc/lists/attacker-ips</list>

@@ -10,6 +10,16 @@
 -->
 <group name="ids,suricata,">
 
+  <!-- Ruído: as assinaturas internas do Suricata (SURICATA ...) respondem por
+       cerca de 75% dos alertas de um replay e não têm valor operacional aqui.
+       O filtro é só pelo prefixo; ET MALWARE e ET SCAN continuam com as regras
+       de nível próprio. -->
+  <rule id="100290" level="0">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature" type="pcre2">^SURICATA </field>
+    <description>Suricata: assinatura interna sem relevancia operacional</description>
+  </rule>
+
   <!-- Código malicioso: nível 12, acima do limiar de resposta automática (T34). -->
   <rule id="100200" level="12">
     <if_sid>86601</if_sid>
