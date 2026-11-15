@@ -13,6 +13,7 @@ Formato de cada guia: objetivo, pré-requisitos, passos, verificação.
 | `start-suricata.md` | Suricata em container, modo live sobre a ponte do libvirt (T12) |
 | `replay-pcap.md` | Replay de pcaps públicos e alertas de assinatura (T13) |
 | `suricata-wazuh.md` | Feed dos alertas do Suricata no Wazuh, regras de nível e conferência no dashboard (T14 a T17) |
+| `attacks.md` | Ataques reais de nmap, hydra e simulação de root, regras custom 100300 e 100310 (T24 a T29) |
 | `start-shuffle.md` | Shuffle standalone (SOAR): subida, portas, modo de execução, workflow de resposta e webhook (T18, T20) |
 
 Novos guias entram nesta tabela.
