@@ -1,0 +1,36 @@
+<!--
+  Regras custom do projeto (T26, T27).
+
+  100300 eleva o brute force de sshd ao nível 12, o limiar de resposta
+  automática: o built-in 5763 (8 falhas em 120 s) é nível 10, então o SOAR
+  nunca veria o ataque a tempo. O ignore de 120 s evita uma rajada de alertas
+  quando a mesma origem continua tentando.
+
+  100310 alerta quando um login bem-sucedido vem de um IP da lista de
+  indicadores (etc/lists/attacker-ips). A falha de autenticação fica na
+  contagem do brute force acima; separar as duas evita uma rajada de alertas
+  por tentativa.
+-->
+<group name="custom,authentication_failures,">
+
+  <rule id="100300" level="12" frequency="5" timeframe="300" ignore="120">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_source_ip />
+    <description>sshd: brute force no usuario $(dstuser) - 5 falhas em 5 minutos - origem $(srcip)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>brute_force,</group>
+  </rule>
+
+  <rule id="100310" level="12">
+    <if_sid>5715</if_sid>
+    <list field="srcip" lookup="address_match_key">etc/lists/attacker-ips</list>
+    <description>sshd: login bem-sucedido de IP na lista de indicadores - origem $(srcip)</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>threat_intel,</group>
+  </rule>
+
+</group>

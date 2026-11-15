@@ -8,11 +8,11 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 
 ## Resumo
 
-- Última atualização: 26/09/2026
-- Concluídas: 23 de 56
-- Semana atual: 3 (28/09/2026), SOAR conectado
+- Última atualização: 15/11/2026
+- Concluídas: 29 de 56
+- Semana atual: 4 (05/10/2026), ataques reais e regras custom
 - Pendente da semana: nenhuma
-- Próxima atividade: T24, gerar ataques reais (nmap, hydra)
+- Próxima atividade: T30, configurar os dashboards nativos do Wazuh
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -57,16 +57,16 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T22 | Confirmar a chegada de alerta de teste no Shuffle | P0 | done | [T22](reports/T22-shuffle-alert.md) |
 | T23 | Testar o workflow com alertas de teste | P0 | done | [T23](reports/T23-workflow-tests.md) |
 
-## Semana 4 (05/10/2026): Ataques reais e regras custom (0/6)
+## Semana 4 (05/10/2026): Ataques reais e regras custom (6/6)
 
 | ID | Atividade | Prioridade | Status | Relatório |
 |---|---|---|---|---|
-| T24 | Gerar ataques reais (nmap, hydra) | P0 | pendente | |
-| T25 | Verificar as regras built-in do Wazuh disparando | P0 | pendente | |
-| T26 | Criar regra custom de brute force | P0 | pendente | |
-| T27 | Criar regra custom de check_ip | P0 | pendente | |
-| T28 | Criar regra custom de elevação de malware do Suricata | P0 | pendente | |
-| T29 | Rodar a simulação de ataques do Wazuh | P0 | pendente | |
+| T24 | Gerar ataques reais (nmap, hydra) | P0 | done | [T24](reports/T24-attacks.md) |
+| T25 | Verificar as regras built-in do Wazuh disparando | P0 | done | [T25](reports/T25-builtin-rules.md) |
+| T26 | Criar regra custom de brute force | P0 | done | [T26](reports/T26-brute-force-rule.md) |
+| T27 | Criar regra custom de check_ip | P0 | done | [T27](reports/T27-check-ip-rule.md) |
+| T28 | Criar regra custom de elevação de malware do Suricata | P0 | done | [T28](reports/T28-malware-elevation-rule.md) |
+| T29 | Rodar a simulação de ataques do Wazuh | P0 | done | [T29](reports/T29-wazuh-simulation.md) |
 
 ## Semana 5 (14/10/2026): Dashboards (0/3)
 
