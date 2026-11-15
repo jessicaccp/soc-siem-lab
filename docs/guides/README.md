@@ -15,5 +15,6 @@ Formato de cada guia: objetivo, pré-requisitos, passos, verificação.
 | `suricata-wazuh.md` | Feed dos alertas do Suricata no Wazuh, regras de nível e conferência no dashboard (T14 a T17) |
 | `attacks.md` | Ataques reais de nmap, hydra e simulação de root, regras custom 100300 e 100310 (T24 a T29) |
 | `start-shuffle.md` | Shuffle standalone (SOAR): subida, portas, modo de execução, workflow de resposta e webhook (T18, T20) |
+| `dashboards.md` | Visões nativas do Wazuh, visualizações custom e importação dos saved objects (T30, T31) |
 
 Novos guias entram nesta tabela.

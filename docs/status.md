@@ -9,10 +9,10 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 ## Resumo
 
 - Última atualização: 15/11/2026
-- Concluídas: 29 de 56
-- Semana atual: 4 (05/10/2026), ataques reais e regras custom
-- Pendente da semana: nenhuma
-- Próxima atividade: T30, configurar os dashboards nativos do Wazuh
+- Concluídas: 31 de 56
+- Semana atual: 5 (14/10/2026), dashboards
+- Pendente da semana: T32 (P1, cortada por atraso)
+- Próxima atividade: T33, preparar o acesso SSH por chave à VM vítima
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -68,13 +68,13 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T28 | Criar regra custom de elevação de malware do Suricata | P0 | done | [T28](reports/T28-malware-elevation-rule.md) |
 | T29 | Rodar a simulação de ataques do Wazuh | P0 | done | [T29](reports/T29-wazuh-simulation.md) |
 
-## Semana 5 (14/10/2026): Dashboards (0/3)
+## Semana 5 (14/10/2026): Dashboards (2/3)
 
 | ID | Atividade | Prioridade | Status | Relatório |
 |---|---|---|---|---|
-| T30 | Configurar os dashboards nativos do Wazuh | P0 | pendente | |
-| T31 | Criar as visualizações do dashboard custom | P0 | pendente | |
-| T32 | Publicar o Grafana com painel de alertas | P1 | pendente | |
+| T30 | Configurar os dashboards nativos do Wazuh | P0 | done | [T30](reports/T30-native-dashboards.md) |
+| T31 | Criar as visualizações do dashboard custom | P0 | done | [T31](reports/T31-custom-visualizations.md) |
+| T32 | Publicar o Grafana com painel de alertas | P1 | pendente | Cortada por atraso (P1) |
 
 ## Semana 6 (26/10/2026): SOAR completo (0/6)
 
