@@ -9,10 +9,10 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 ## Resumo
 
 - Última atualização: 15/11/2026
-- Concluídas: 38 de 56
-- Semana atual: 6 (26/10/2026), SOAR completo
-- Pendente da semana: nenhuma
-- Próxima atividade: T39, script de demo único
+- Concluídas: 42 de 56
+- Semana atual: 7 (09/11/2026), cenário end-to-end
+- Pendente da semana: T43 (P1, cortada por atraso)
+- Próxima atividade: T44, documentar a arquitetura final
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -87,15 +87,15 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T37 | Montar e exportar o dashboard único do projeto | P0 | done | [T37](reports/T37-project-dashboard.md) |
 | T38 | Testar o cenário completo de resposta | P0 | done | [T38](reports/T38-full-response-test.md) |
 
-## Semana 7 (09/11/2026): Cenário end-to-end (0/5)
+## Semana 7 (09/11/2026): Cenário end-to-end (4/5)
 
 | ID | Atividade | Prioridade | Status | Relatório |
 |---|---|---|---|---|
-| T39 | Script de demo único | P0 | pendente | |
-| T40 | Analisar ruído e falsos negativos e ajustar as regras custom | P0 | pendente | |
-| T41 | Re-testar as regras e manter o changelog | P0 | pendente | |
-| T42 | Roteiro da demo | P0 | pendente | |
-| T43 | Metasploit contra serviço vulnerável | P1 | pendente | |
+| T39 | Script de demo único | P0 | done | [T39](reports/T39-demo-script.md) |
+| T40 | Analisar ruído e falsos negativos e ajustar as regras custom | P0 | done | [T40](reports/T40-noise-analysis.md) |
+| T41 | Re-testar as regras e manter o changelog | P0 | done | [T41](reports/T41-rules-retest.md) |
+| T42 | Roteiro da demo | P0 | done | [T42](reports/T42-demo-script.md) |
+| T43 | Metasploit contra serviço vulnerável | P1 | pendente | Cortada por atraso (P1) |
 
 ## Semana 8 (16/11/2026): Hardening e resiliência (0/6)
 
