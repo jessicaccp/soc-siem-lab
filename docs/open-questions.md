@@ -6,10 +6,19 @@ Registro de tudo que ainda não está decidido ou documentado no projeto. Pergun
 
 - O dashboard e o Shuffle ficaram publicados em `127.0.0.1` (T48). O acesso por `localhost` funciona no WSL2; confirmar no navegador do Windows, pelo encaminhamento de porta do WSL2, na T55.
 - Os índices de alertas do Wazuh não têm política de retenção e crescem com os replays e com os ataques de teste (o índice de 21/09 ficou com 46,2 mil alertas e 28,7 MB). A semana de hardening passou sem essa decisão; decidir até a apresentação (T55) se entra uma política de retenção (ISM) ou se a limpeza segue manual, com `DELETE wazuh-alerts-4.x-<data>`.
-- A importação do workflow do Shuffle em um banco novo gera um ID de webhook diferente, o `PUT` pode perder o trigger e o branch do webhook pode continuar apontando para o trigger antigo. Hoje a URL e o `source_id` são ajustados à mão. A T49 passou sem tornar a importação idempotente; fica como melhoria para um próximo ciclo, sem bloquear a apresentação. O procedimento manual está em D14.
 - T43: confirmar com o professor se a sugestão é complementar o replay com um exploit ao vivo ou substituir o replay. O plano assume complementar; o replay continua como teste determinístico.
 - T43: qual fallback usar se o build do vsftpd 2.3.4 no Ubuntu 22.04 falhar: Metasploitable2 em VM separada ou container com vsftpd 2.3.4 na rede do libvirt?
 - T43: a regra 100220 fica nível 10 (só alerta) ou 12 (dashboard), já que a integração do Shuffle filtra por `rule_id` e não a envia?
+
+Itens abertos pela revisão de 15/11/2026 (`docs/reviews/2026-11-project-review.md`):
+
+- C01: como notificar o SOAR, com webhook de chat ou e-mail, ou aceitar o registro na execução do Shuffle como notificação?
+- C01: filtrar 100200 e 100201 da resposta automática ou manter as regras e separar o ramo por `rule_id` antes do `block-ssh`?
+- C01: a regra 100310 deve usar um IP de ataque dedicado, excluir o usuário `responder` ou baixar para nível informativo?
+- C02: o acompanhamento semanal fica em 10 arquivos por encontro ou em um índice único com os 3 bullets de cada semana?
+- C04: subir a rede e a VM antes do Wazuh ou trocar o bind de `192.168.122.1` para permitir o Wazuh primeiro?
+- C05: corrigir a API de execuções do Shuffle ou adotar a UI e o índice `workflowexecution-*` como evidência oficial?
+- C09: rebaixar T49 e T54 para partial até o clone completo e o replay limpo, ou manter done com a lacuna registrada?
 
 ## Resolvidas
 

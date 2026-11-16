@@ -13,12 +13,14 @@
 | `docs/demo-guide.md` | Evidências e prints do ambiente por semana | Iniciado na semana 2 |
 | `docs/demo-script.md` | Roteiro cronometrado da demo final | Atividade T42 |
 | `docs/faq.md` | Respostas para perguntas prováveis da arguição | Atividade T56 |
+| `docs/slides.md` | Deck da apresentação em Markdown (Marp) | Atividade T52 |
+| `docs/reviews/2026-11-project-review.md` | Revisão de conformidade e plano da fase C01 a C09 | Revisão de 15/11/2026 |
 | `docs/open-questions.md` | Perguntas em aberto (tudo que ainda não está decidido) | Sempre que necessário |
 | `docs/status.md` | Status das 56 atividades e índice dos relatórios | Atualizado a cada pull request |
 | `docs/reports/` | Relatórios por atividade (um arquivo por atividade) | Sempre que uma atividade conclui |
 | `docs/guides/` | Guias passo a passo de reprodução (VM, agente, dashboards, replay de pcaps) | Quando um procedimento precisa ser ensinado |
 
-Nota: `architecture.md`, `decisions.md`, `demo-script.md`, `slides.md` e `faq.md` existem.
+Nota: `architecture.md`, `decisions.md`, `demo-script.md`, `slides.md`, `faq.md` e `reviews/2026-11-project-review.md` existem.
 
 ## Convenções
 
