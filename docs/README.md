@@ -18,7 +18,7 @@
 | `docs/reports/` | Relatórios por atividade (um arquivo por atividade) | Sempre que uma atividade conclui |
 | `docs/guides/` | Guias passo a passo de reprodução (VM, agente, dashboards, replay de pcaps) | Quando um procedimento precisa ser ensinado |
 
-Nota: `architecture.md` e `decisions.md` existem; `faq.md` é criado na T56.
+Nota: `architecture.md`, `decisions.md`, `demo-script.md`, `slides.md` e `faq.md` existem.
 
 ## Convenções
 

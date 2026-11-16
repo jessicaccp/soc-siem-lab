@@ -9,10 +9,10 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 ## Resumo
 
 - Última atualização: 15/11/2026
-- Concluídas: 47 de 56
-- Semana atual: 8 (16/11/2026), hardening e resiliência
-- Pendente da semana: T46 (reboot do host, manual)
-- Próxima atividade: T50, ensaio da demo ao vivo
+- Concluídas: 49 de 56
+- Semana atual: 9 (23/11/2026), ensaio e vídeo
+- Pendente da semana: T46 (reboot do host, manual) e T51 (narração)
+- Próxima atividade: T53, verificação final da documentação
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -108,13 +108,13 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T48 | Reduzir exposição da stack | P0 | done | [T48](reports/T48-exposure.md) |
 | T49 | Versionar todas as configurações | P0 | done | [T49](reports/T49-versioning.md) |
 
-## Semana 9 (23/11/2026): Ensaio e vídeo (0/3)
+## Semana 9 (23/11/2026): Ensaio e vídeo (1/3)
 
 | ID | Atividade | Prioridade | Status | Relatório |
 |---|---|---|---|---|
-| T50 | Ensaio da demo ao vivo | P0 | pendente | |
-| T51 | Gravar vídeo de 3 a 5 minutos | P0 | pendente | |
-| T52 | Preparar os slides | P0 | pendente | |
+| T50 | Ensaio da demo ao vivo | P0 | done | [T50](reports/T50-demo-rehearsal.md) |
+| T51 | Gravar vídeo de 3 a 5 minutos | P0 | partial | [T51](reports/T51-video.md) |
+| T52 | Preparar os slides | P0 | done | [T52](reports/T52-slides.md) |
 
 ## Semana 10 (30/11/2026): Polimento (0/4)
 
