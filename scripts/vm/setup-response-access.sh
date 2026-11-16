@@ -37,7 +37,9 @@ arscript="$(base64 -w0 "$REPO_DIR/scripts/vm/block-ssh-ar.sh")"
   printf '%s\n' "printf '%s\\n' '$RESPONSE_USER ALL=(root) NOPASSWD: /usr/local/sbin/block-ip' > /etc/sudoers.d/soc-response"
   printf '%s\n' "chmod 440 /etc/sudoers.d/soc-response"
   printf '%s\n' "visudo -cf /etc/sudoers.d/soc-response"
-} | VICTIM_SSH_KEY= victim_sudo_script
+  printf '%s\n' "systemctl restart wazuh-agent"
+  printf '%s\n' "systemctl is-active wazuh-agent"
+} | VICTIM_SSH_KEY="" victim_sudo_script
 
 echo "key: $KEY"
 echo "test: ssh -i $KEY $RESPONSE_USER@$VICTIM_IP 'sudo /usr/local/sbin/block-ip block 198.51.100.10'"

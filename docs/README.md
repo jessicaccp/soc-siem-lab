@@ -15,6 +15,7 @@
 | `docs/faq.md` | Respostas para perguntas prováveis da arguição | Atividade T56 |
 | `docs/slides.md` | Deck da apresentação em Markdown (Marp) | Atividade T52 |
 | `docs/reviews/2026-11-project-review.md` | Revisão de conformidade e plano da fase C01 a C09 | Revisão de 15/11/2026 |
+| `docs/reports/acompanhamento.md` | Resumo dos 10 acompanhamentos semanais (organização, evolução e papel individual) | Revisão de 15/11/2026 |
 | `docs/open-questions.md` | Perguntas em aberto (tudo que ainda não está decidido) | Sempre que necessário |
 | `docs/status.md` | Status das 56 atividades e índice dos relatórios | Atualizado a cada pull request |
 | `docs/reports/` | Relatórios por atividade (um arquivo por atividade) | Sempre que uma atividade conclui |

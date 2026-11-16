@@ -12,13 +12,7 @@ Registro de tudo que ainda não está decidido ou documentado no projeto. Pergun
 
 Itens abertos pela revisão de 15/11/2026 (`docs/reviews/2026-11-project-review.md`):
 
-- C01: como notificar o SOAR, com webhook de chat ou e-mail, ou aceitar o registro na execução do Shuffle como notificação?
-- C01: filtrar 100200 e 100201 da resposta automática ou manter as regras e separar o ramo por `rule_id` antes do `block-ssh`?
-- C01: a regra 100310 deve usar um IP de ataque dedicado, excluir o usuário `responder` ou baixar para nível informativo?
-- C02: o acompanhamento semanal fica em 10 arquivos por encontro ou em um índice único com os 3 bullets de cada semana?
-- C04: subir a rede e a VM antes do Wazuh ou trocar o bind de `192.168.122.1` para permitir o Wazuh primeiro?
-- C05: corrigir a API de execuções do Shuffle ou adotar a UI e o índice `workflowexecution-*` como evidência oficial?
-- C09: rebaixar T49 e T54 para partial até o clone completo e o replay limpo, ou manter done com a lacuna registrada?
+- T49: executar a subida completa do clone limpo com uma VM nova e o agente enrollado; a configuração e os certificados já foram validados.
 
 ## Resolvidas
 

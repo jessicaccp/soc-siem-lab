@@ -29,6 +29,8 @@ Resultado esperado: cliente e servidor na mesma versão, plugin do Compose prese
 
 ## Estado da máquina SOC de referência (13/09/2026)
 
+Este quadro é o registro da instalação de 13/09/2026. O host atual está em Docker CE 29.9.2 e Compose 5.6.1; o guia instala a versão do repositório oficial, não fixa a versão. Para a versão usada na validação mais recente, ver `docs/architecture.md`.
+
 | Item | Valor verificado |
 |---|---|
 | Pacote | `docker-ce 5:29.5.1-1~ubuntu.22.04~jammy` |

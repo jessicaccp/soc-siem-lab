@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Gerar ataques reais contra a VM vítima, conferir as regras built-in do Wazuh e validar as regras custom de brute force (100300) e de lista de indicadores (100310). Os comandos ficam em `scripts/attacks/` e rodam da máquina SOC.
+Gerar ataques reais contra a VM vítima, conferir as regras built-in do Wazuh e validar as regras custom de brute force (100300 e 100301) e de lista de indicadores (100310). Os comandos ficam em `scripts/attacks/` e rodam da máquina SOC.
 
 ## Pré-requisitos
 
@@ -30,10 +30,12 @@ O tráfego sai da máquina SOC com origem `192.168.122.1`, a mesma interface que
 
 | Regra | Nível | Dispara quando | Arquivo |
 |---|---|---|---|
-| 100300 | 12 | 5 falhas de senha do mesmo IP em 300 s | `configs/wazuh/config/wazuh_cluster/local_rules.xml` |
-| 100310 | 12 | login bem-sucedido de IP em `attacker-ips` | `local_rules.xml` + `lists/attacker-ips` |
+| 100300 | 12 | 5 falhas de senha do usuário válido, mesmo IP, em 300 s | `configs/wazuh/config/wazuh_cluster/local_rules.xml` |
+| 100301 | 12 | 5 falhas de usuário inexistente, mesmo IP, em 300 s | `local_rules.xml` |
+| 100310 | 6 | login bem-sucedido do usuário `victim` de IP em `attacker-ips` | `local_rules.xml` + `lists/attacker-ips` |
+| 100290 | 0 | descarta assinaturas internas `SURICATA` do Suricata | `configs/wazuh/config/wazuh_cluster/suricata_rules.xml` |
 
-O nível 12 é o limiar da integração com o Shuffle. O built-in 5763 (brute force) é nível 10 e não acionaria a resposta automática.
+O nível 12 é o limiar das regras que acionam o Shuffle. A 100310 fica em nível 6 e fora da integração. O built-in 5763 (brute force) é nível 10 e não acionaria a resposta automática.
 
 ## Verificação
 
@@ -51,10 +53,10 @@ Resultado esperado por cenário:
 | Cenário | Regras observadas |
 |---|---|
 | nmap | 100210 (nível 6, ET SCAN) e 86601 (nível 3) |
-| hydra com usuário válido | 5760, 100300 no quinto erro, 100310 no login bem-sucedido |
-| hydra com usuário inexistente | 5710, 5712, 5760 |
+| hydra com usuário válido | 5760, 100300 no quinto erro, 100310 no login bem-sucedido do usuário `victim` |
+| hydra com usuário inexistente | 5710, 5712, 100301 no quinto erro, 5760 |
 | simulação de root | 550, 553, 554, 5901, 5902, 5903, 5402 |
-| replay de pcap (T28) | 100200 (nível 12) para assinaturas ET MALWARE |
+| replay de pcap (T28) | 100200 (nível 12) para ET MALWARE; 100290 suprime o ruído interno |
 
 ## Limpeza
 

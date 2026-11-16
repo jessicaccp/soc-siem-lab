@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Usar as visões nativas do Wazuh, manter as visualizações custom do projeto no repositório e reinstalá-las em uma stack limpa. A montagem do dashboard único fica na T37.
+Usar as visões nativas do Wazuh, manter as visualizações custom do projeto no repositório e reinstalá-las em uma stack limpa. O dashboard único é o `soc-projeto`, exportado em `configs/wazuh/dashboards/soc-dashboard.ndjson`.
 
 ## Visões nativas
 
@@ -31,7 +31,7 @@ O período padrão global foi ajustado para 7 dias em Advanced Settings (`timepi
 
 ## Exportar e importar
 
-Exportação atual em `configs/wazuh/dashboards/soc-visualizations.ndjson`, gerada pela API de saved objects:
+A exportação principal é `configs/wazuh/dashboards/soc-dashboard.ndjson`, com o index pattern, as quatro visualizações e o dashboard `soc-projeto` (exportação profunda). O `soc-visualizations.ndjson` é o recorte da T31. Ambos são gerados pela API de saved objects:
 
 ```bash
 curl -sk -u admin:SecretPassword -X POST 'https://localhost/api/saved_objects/_export' \
@@ -46,7 +46,7 @@ Importação em uma stack limpa, com sobrescrita dos objetos existentes:
 scripts/wazuh/import-dashboards.sh
 ```
 
-O script lê `configs/wazuh/.env` e importa todos os `.ndjson` de `configs/wazuh/dashboards/`.
+O script lê `configs/wazuh/.env`, importa todos os `.ndjson` de `configs/wazuh/dashboards/` e falha se o `success` do `_import` não for verdadeiro. O `soc-dashboard.ndjson` é autossuficiente; importe-o primeiro.
 
 ## Verificação
 
@@ -55,7 +55,7 @@ curl -sk -u admin:SecretPassword 'https://localhost/api/saved_objects/_find?type
   jq -r '.saved_objects[] | select(.id|startswith("soc-")) | "\(.id) \(.attributes.title)"'
 ```
 
-Prints em `assets/prints/week-05/`: visões nativas e as quatro visualizações abertas no editor, com dados reais de 15/11/2026.
+Prints em `assets/prints/week-05/`: visões nativas, as quatro visualizações e o dashboard `09-dashboard-soc.png`, com dados reais de 15/11/2026.
 
 ## Notas
 

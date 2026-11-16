@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Helpers shared by the attack scripts (T24, T29).
 # Sourced, not executed.
 

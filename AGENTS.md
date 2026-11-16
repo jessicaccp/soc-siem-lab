@@ -15,8 +15,12 @@ Regras para quem edita este repositório. Fonte da verdade da disciplina: `traba
 2. `ROADMAP.md`: plano completo (decisões D1 a D10, matriz de cobertura 2.1, atividades por semana com IDs T##, prioridade, pré-requisitos, riscos R1 a R9).
 3. `docs/README.md`: índice e convenções dos documentos.
 4. `docs/reports/`: relatórios por atividade, o detalhe da execução (status done/partial).
-5. `docs/status.md`: painel das 56 atividades (done, partial ou pendente), com o link de cada relatório.
+5. `docs/status.md`: painel das 56 atividades (done, partial ou pendente), com o link de cada relatório, e a fase de conformidade C01 a C09.
 6. `docs/open-questions.md`: perguntas em aberto (tudo que ainda não está decidido ou documentado).
+7. `docs/architecture.md`: dono do diagrama, das portas publicadas e do fluxo de dados.
+8. `docs/decisions.md`: decisões técnicas D11 a D16.
+9. `docs/demo-script.md`, `docs/slides.md` e `docs/faq.md`: roteiro, deck e respostas da apresentação.
+10. `docs/reviews/`: revisões de conformidade e planos de correção, como a revisão de 2026-11.
 
 ## Convenções obrigatórias
 
@@ -39,9 +43,11 @@ Cada informação tem um único arquivo dono. O mesmo conteúdo em dois arquivos
 - `docs/status.md`: painel das atividades e link de cada relatório.
 - `docs/open-questions.md`: o que não está decidido, riscos e pendências de hardening.
 - `docs/reports/`: o que foi executado em cada atividade, com evidências. É registro histórico: não reescrever para refletir mudanças posteriores.
-- `docs/guides/`: procedimentos passo a passo. Dono das portas publicadas, dos comandos de verificação e do estado validado de cada serviço.
-- `docs/architecture.md` (T44): passa a ser o dono das portas abertas e do fluxo de dados; ao criá-lo, mover o conteúdo dos guias e deixar links.
-- `docs/decisions.md` (T35): decisões técnicas; o `ROADMAP.md` passa a resumir e apontar.
+- `docs/guides/`: procedimentos passo a passo e comandos de verificação; as portas publicadas e o fluxo de dados ficam em `docs/architecture.md`.
+- `docs/architecture.md` (T44): dono das portas abertas e do fluxo de dados.
+- `docs/decisions.md` (T35): decisões técnicas; o `ROADMAP.md` resume e aponta.
+- `docs/reviews/`: revisões de conformidade e planos de correção; não substituem os relatórios por atividade.
+- `docs/demo-script.md`: roteiro cronometrado da demo; `docs/demo-guide.md`: evidências e prints; `docs/slides.md`: deck; `docs/faq.md`: respostas da arguição.
 
 Ao criar um dono novo para um assunto, mover o conteúdo e deixar links nos arquivos que o citavam.
 

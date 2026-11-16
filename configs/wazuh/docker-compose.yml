@@ -1,11 +1,17 @@
 # Wazuh App Copyright (C) 2017, Wazuh Inc. (License GPLv2)
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   wazuh.manager:
     image: wazuh/wazuh-manager:${WAZUH_IMAGE_VERSION:-4.14.7}
     hostname: wazuh.manager
     restart: unless-stopped
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    mem_limit: 1g
+    logging: *default-logging
     ulimits:
       memlock:
         soft: -1
@@ -53,6 +59,8 @@ services:
     image: wazuh/wazuh-indexer:${WAZUH_IMAGE_VERSION:-4.14.7}
     hostname: wazuh.indexer
     restart: unless-stopped
+    mem_limit: 2g
+    logging: *default-logging
     ports:
       - "127.0.0.1:9200:9200"
     environment:
@@ -78,6 +86,8 @@ services:
     image: wazuh/wazuh-dashboard:${WAZUH_IMAGE_VERSION:-4.14.7}
     hostname: wazuh.dashboard
     restart: unless-stopped
+    mem_limit: 512m
+    logging: *default-logging
     ports:
       - "127.0.0.1:443:5601"
     environment:

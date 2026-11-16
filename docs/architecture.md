@@ -91,6 +91,18 @@ Sem segredos reais; trocar antes de expor o ambiente fora do laboratório.
 - O volume do Wazuh e o banco do Shuffle não vão ao repositório; a receita e as versões vão.
 - O T46 mede a volta da stack e o T47 o reboot da VM; o resultado fica nos relatórios.
 
+## Envelope de execução
+
+O host tem 7,6 GB e o ambiente completo não cabe com folga para todos os cenários ao mesmo tempo. O envelope validado:
+
+| Cenário | Serviços | Memória aproximada | Observação |
+|---|---|---|---|
+| Demo de resposta | Wazuh (manager, indexer, dashboard), Shuffle (5), VM | 5 a 6 GB | Suricata e Tenzir parados; a demo usa o AR e o dashboard |
+| Replay do Suricata | Wazuh manager e indexer, Suricata | 3 a 4 GB | Shuffle, dashboard e Tenzir parados; o replay de 4 mil alertas não deve competir com o Shuffle |
+| Checagem completa | Todos | 6,5 a 7 GB | Curta; o indexer pode reiniciar se o replay rodar junto; usar só para smoke |
+
+A subida do Shuffle usa `scripts/shuffle/start-stack.sh`: OpenSearch, backend, login, frontend, Tenzir e orborus, nessa ordem. O `scripts/shuffle/import-workflow.sh` alinha usuário, organização, trigger e branch, atualiza o hook do Wazuh e valida uma execução. O compose tem limites de memória, logging com rotação de 10 MB por arquivo e o Tenzir fixado por digest.
+
 ## Decisões e guias
 
 - Arquitetura e escolhas iniciais: `ROADMAP.md`, seção 2 (D1 a D10).

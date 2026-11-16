@@ -9,11 +9,11 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 ## Resumo
 
 - Última atualização: 15/11/2026
-- Concluídas: 52 de 56
-- Conformidade: 0 de 9 (C01 a C09, fase de 16/11 a 04/12/2026)
-- Semana atual: 10 (concluída em 15/11/2026); fase de conformidade em seguida
-- Pendente: T43 (P1, spike planejado); C01 a C09; parciais T46 (reboot do host), T51 (narração) e T55 (validação física)
-- Próxima atividade: C01, após aprovação do plano de revisão
+- Concluídas: 51 de 56
+- Conformidade: 9 de 9 (C01 a C09 concluídas)
+- Semana atual: 10 (concluída em 15/11/2026); fase de conformidade concluída
+- Pendente: T43 (P1, spike planejado); parciais T46 (reboot do host), T49 (subida completa do clone), T51 (narração) e T55 (validação física)
+- Próxima atividade: subida completa do clone limpo (T49/C09) e pendências da apresentação
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -36,7 +36,7 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | ID | Atividade | Prioridade | Status | Relatório |
 |---|---|---|---|---|
 | T05 | Preparar a virtualização e criar a VM vítima | P0 | done | [T05](reports/T05-create-vm.md) |
-| T07 | Instalar o SO na VM e liberar o acesso ssh | P0 | done | [T07](reports/T05-create-vm.md) |
+| T07 | Instalar o SO na VM e liberar o acesso ssh | P0 | done | [T07](reports/T07-install-os-ssh.md) |
 | T08 | Liberar as portas do Wazuh no firewalld da máquina SOC | P0 | done | [T08](reports/T08-open-wazuh-ports.md) |
 | T09 | Instalar e registrar o Wazuh agent na VM | P0 | done | [T09](reports/T09-wazuh-agent.md) |
 | T10 | Validar a coleta de logs e o status Active do agente | P0 | done | [T10](reports/T10-validate-agent.md) |
@@ -107,7 +107,7 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T46 | Teste de resiliência da máquina SOC (reboot e stack) | P0 | partial | [T46](reports/T46-soc-resilience.md) |
 | T47 | Teste de resiliência da VM (reboot e reconexão do agente) | P0 | done | [T47](reports/T47-vm-resilience.md) |
 | T48 | Reduzir exposição da stack | P0 | done | [T48](reports/T48-exposure.md) |
-| T49 | Versionar todas as configurações | P0 | done | [T49](reports/T49-versioning.md) |
+| T49 | Versionar todas as configurações | P0 | partial | [T49](reports/T49-versioning.md); configuração e certificados ok, subida completa do clone pendente |
 
 ## Semana 9 (23/11/2026): Ensaio e vídeo (2/3)
 
@@ -126,16 +126,16 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T55 | Preparar o ambiente da apresentação final | P0 | partial | [T55](reports/T55-presentation-env.md) |
 | T56 | Preparar respostas para perguntas prováveis | P0 | done | [T56](reports/T56-faq.md) |
 
-## Fase de conformidade (16/11 a 04/12/2026): 0/9
+## Fase de conformidade (16/11 a 04/12/2026): 9/9
 
 | ID | Atividade | Prioridade | Status | Plano |
 |---|---|---|---|---|
-| C01 | Corrigir a semântica da resposta e a regra 100310 | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
-| C02 | Fechar os relatórios semanais e a convenção por atividade | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
-| C03 | Corrigir a documentação e os donos da informação | P1 | pendente | [Revisão](reviews/2026-11-project-review.md) |
-| C04 | Ordem de subida no clone limpo e idempotência da VM | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
-| C05 | Importação idempotente do workflow do Shuffle | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
-| C06 | Cold start do Shuffle e líder do orborus | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
-| C07 | Estabilidade do ambiente completo e limites | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
-| C08 | Tratamento de erros, idempotência e dependências | P1 | pendente | [Revisão](reviews/2026-11-project-review.md) |
-| C09 | Teste de fumaça e fechamento das evidências | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
+| C01 | Corrigir a semântica da resposta e a regra 100310 | P0 | done | [C-phase](reports/C-phase.md) |
+| C02 | Fechar os relatórios semanais e a convenção por atividade | P0 | done | [C-phase](reports/C-phase.md) |
+| C03 | Corrigir a documentação e os donos da informação | P1 | done | [C-phase](reports/C-phase.md) |
+| C04 | Ordem de subida no clone limpo e idempotência da VM | P0 | done | [C-phase](reports/C-phase.md) |
+| C05 | Importação idempotente do workflow do Shuffle | P0 | done | [C-phase](reports/C-phase.md) |
+| C06 | Cold start do Shuffle e líder do orborus | P0 | done | [C-phase](reports/C-phase.md) |
+| C07 | Estabilidade do ambiente completo e limites | P0 | done | [C-phase](reports/C-phase.md) |
+| C08 | Tratamento de erros, idempotência e dependências | P1 | done | [C-phase](reports/C-phase.md) |
+| C09 | Teste de fumaça e fechamento das evidências | P0 | done | [C-phase](reports/C-phase.md) |

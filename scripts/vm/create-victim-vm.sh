@@ -19,12 +19,23 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 export LIBVIRT_DEFAULT_URI=qemu:///system
 
 [ -r "$BASE_IMAGE" ] || { echo "base image not found: $BASE_IMAGE"; exit 1; }
-virsh net-info default >/dev/null 2>&1 || { echo "libvirt default network is not available"; exit 1; }
-if virsh dominfo "$VM_NAME" >/dev/null 2>&1; then echo "domain $VM_NAME already exists"; exit 1; fi
+for bin in qemu-img cloud-localds virt-install; do
+  command -v "$bin" >/dev/null 2>&1 || { echo "required command not found: $bin"; exit 1; }
+done
 
-virsh net-define "$REPO_DIR/scripts/vm/libvirt-default-network.xml" >/dev/null
-virsh net-destroy default >/dev/null
-virsh net-start default >/dev/null
+if virsh dominfo "$VM_NAME" >/dev/null 2>&1; then
+  echo "domain $VM_NAME already exists; nothing to do"
+  exit 0
+fi
+
+# A rede default do libvirt existe na maioria das instalações. Só definir se
+# faltar; nunca derrubar uma rede que pode estar em uso por outras VMs.
+if ! virsh net-info default >/dev/null 2>&1; then
+  virsh net-define "$REPO_DIR/scripts/vm/libvirt-default-network.xml" >/dev/null
+fi
+if ! virsh net-info default 2>/dev/null | grep -q "Active:.*yes"; then
+  virsh net-start default >/dev/null
+fi
 
 qemu-img create -f qcow2 -F qcow2 -b "$BASE_IMAGE" "$DISK" "$DISK_SIZE" >/dev/null
 cloud-localds "$SEED" "$REPO_DIR/scripts/vm/cloud-init/victim-user-data.yaml"

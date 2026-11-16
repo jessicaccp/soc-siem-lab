@@ -25,6 +25,12 @@ chmod 644 /etc/cron.d/update-check
 set +x
 EOF
 
+[ -f "$REPO_DIR/configs/wazuh/.env" ] ||
+  { echo "missing configs/wazuh/.env" >&2; exit 1; }
+command -v jq >/dev/null 2>&1 ||
+  { echo "jq is required" >&2; exit 1; }
+command -v curl >/dev/null 2>&1 ||
+  { echo "curl is required" >&2; exit 1; }
 set -a
 . "$REPO_DIR/configs/wazuh/.env"
 set +a

@@ -19,7 +19,10 @@ files=("$@")
 
 for file in "${files[@]}"; do
   echo "importing $(basename "$file")"
-  curl -sk -u "$DASHBOARD_USER:$DASHBOARD_PASSWORD" -X POST \
+  resp="$(curl -sk -u "$DASHBOARD_USER:$DASHBOARD_PASSWORD" -X POST \
     "$DASHBOARD_URL/api/saved_objects/_import?overwrite=true" \
-    -H 'osd-xsrf: true' -F "file=@$file" | jq -c '{success, errors}'
+    -H 'osd-xsrf: true' -F "file=@$file")"
+  printf '%s\n' "$resp" | jq -c '{success, errors}'
+  printf '%s\n' "$resp" | jq -e '.success == true' >/dev/null ||
+    { echo "import failed for $file" >&2; exit 1; }
 done

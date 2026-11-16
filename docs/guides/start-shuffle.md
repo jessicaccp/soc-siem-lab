@@ -22,13 +22,15 @@ cp .env.example .env
 chmod 600 .env
 ```
 
-2. Subir a stack:
+2. Subir a stack na ordem correta (OpenSearch, backend, frontend, Tenzir, orborus):
 
 ```bash
-docker compose up -d
+scripts/shuffle/start-stack.sh
 ```
 
-3. Acompanhar o primeiro start. O backend espera o OpenSearch ficar pronto, cria o usuário administrador a partir das variáveis `SHUFFLE_DEFAULT_*` e monta os índices; no host de laboratório leva cerca de 4 minutos:
+O script espera o OpenSearch, espera o login do backend, remove um `tenzir-node` órfão que o orborus possa ter criado, sobe o orborus e, se ele não assumir a fila, reinicia backend e orborus na ordem. O backend cria o usuário administrador a partir das variáveis `SHUFFLE_DEFAULT_*` no primeiro start; no host de laboratório leva cerca de 4 minutos e o script espera até 5 minutos.
+
+3. Acompanhar o primeiro start, se necessário:
 
 ```bash
 docker compose logs -f backend
@@ -41,9 +43,9 @@ docker compose logs -f backend
 
 ```bash
 docker compose ps --format '{{.Name}}\t{{.Status}}\t{{.Ports}}'
-# shuffle-backend     Up   0.0.0.0:5001->5001/tcp
+# shuffle-backend     Up   127.0.0.1:5001->5001/tcp
 # shuffle-frontend    Up   127.0.0.1:3001->80/tcp, 127.0.0.1:3443->443/tcp
-# shuffle-opensearch  Up   0.0.0.0:9201->9200/tcp
+# shuffle-opensearch  Up   127.0.0.1:9201->9200/tcp
 # shuffle-orborus     Up
 
 curl -sk -u "admin:$SHUFFLE_OPENSEARCH_PASSWORD" https://localhost:9201/_cluster/health
@@ -57,7 +59,7 @@ curl -s -X POST http://localhost:5001/api/v1/login -H 'Content-Type: application
 # {"success":true,...
 
 docker stats --no-stream --format '{{.Name}}\t{{.MemUsage}}'
-# shuffle-opensearch ~1,6 GiB | shuffle-backend ~200 MiB | shuffle-orborus ~55 MiB | shuffle-frontend ~16 MiB
+# shuffle-opensearch ~1,2 GiB | shuffle-backend ~45 MiB | shuffle-orborus ~50 MiB | shuffle-frontend ~6 MiB
 ```
 
 O cluster fica `yellow` no estado estável: o Shuffle cria os índices com uma réplica e o cluster tem um nó só, então as réplicas ficam sem alocar. As primárias ficam ativas e a UI funciona; o `green` aparece apenas nos primeiros segundos, antes de o backend criar os índices.
@@ -70,7 +72,7 @@ docker compose down           # remove os containers e a rede, mantém os dados
 rm -rf shuffle-database/*     # apaga o banco do Shuffle (usuário, workflows, execuções)
 ```
 
-Os containers de execução (`worker-<uuid>` e `Shuffle-Tools_1-2-0_<nó>_<execução>`) são criados pelo orborus. Com `CLEANUP=true` no compose e `SHUFFLE_CONTAINER_AUTO_CLEANUP=true` no `.env`, eles são removidos ao fim de cada execução; uma execução completa deixou zero containers (T48). Se sobrar algum após uma interrupção, `docker container prune -f` limpa.
+Os containers de execução (`worker-<uuid>` e `Shuffle-Tools_1-2-0_<nó>_<execução>`) são criados pelo orborus. Com `CLEANUP=true` no compose e `SHUFFLE_CONTAINER_AUTO_CLEANUP=true` no `.env`, eles são removidos ao fim de cada execução; uma execução completa deixou zero containers (T48). O subflow interno de health do Shuffle pode deixar um `shuffle-subflow` para trás; o `start-stack.sh` remove os órfãos antes de subir. Se sobrar algum após uma interrupção, `docker container prune -f` limpa os parados e `docker rm -f` remove um worker ainda em execução.
 
 ## Modo de execução dos workers
 
@@ -106,14 +108,15 @@ O `docker compose stop tenzir` volta ao comportamento anterior: o orborus tenta 
 A definição fica versionada em `configs/shuffle/workflows/brute-force-response.json`, exportada do banco do Shuffle. Para registrar o workflow e o webhook em uma instância limpa:
 
 ```bash
-bash scripts/shuffle/import-workflow.sh
+scripts/shuffle/import-workflow.sh
 # workflow: brute-force-response (<id do workflow>)
-# webhook:  http://localhost:3001/api/v1/hooks/webhook_<id do trigger>
+# trigger:  <id do trigger>
+# execução: <id> FINISHED / blocked
 ```
 
-O script envia o JSON e registra o webhook. O id do hook é o id do trigger que está dentro do workflow, porque a URL é `POST /api/v1/hooks/webhook_<id>` (44 caracteres, com o prefixo).
+O script lê o usuário e a organização atuais, cria o workflow se ele não existir (ou usa o existente pelo nome), alinha `org_id`, `owner` e `execution_org`, corrige o `source_id` do branch do webhook para o trigger vigente, atualiza o JSON exportado, registra o hook, reinicia o backend para recarregar a organização, atualiza o `<hook_url>` do manager e valida uma execução sintética. O `PUT` do workflow pode perder o trigger; a importação usa o POST e o ajuste do documento no índice `workflow-000001`.
 
-Na API, `POST /api/v1/workflows` sempre cria um workflow novo, com id novo; atualizar um existente é `PUT /api/v1/workflows/<id>`. O script confere se o id do arquivo já existe e escolhe o verbo.
+O id do hook é o id do trigger, porque a URL é `POST /api/v1/hooks/webhook_<id>` (44 caracteres, com o prefixo). O backend esconde o workflow se o `owner` ou a organização do JSON forem de outro banco; por isso o script alinha os dois antes de recarregar.
 
 | Nó | App e ação | Papel |
 |---|---|---|
@@ -148,8 +151,8 @@ O manager encaminha os alertas de nível 12 ou mais para o webhook do workflow. 
 ```xml
   <integration>
     <name>shuffle</name>
-    <hook_url>http://shuffle-frontend/api/v1/hooks/webhook_1f36d135-fcbe-514f-b61c-b33dc7d3f1fc</hook_url>
-    <rule_id>100200,100201,100300</rule_id>
+    <hook_url>http://shuffle-frontend/api/v1/hooks/webhook_<trigger gerado pela importação></hook_url>
+    <rule_id>100300,100301</rule_id>
     <alert_format>json</alert_format>
   </integration>
 ```
@@ -170,7 +173,7 @@ docker exec wazuh-wazuh.manager-1 sh -c \
 # 200
 ```
 
-Quais alertas acionam: os de nível 12 ou mais, hoje as regras de código malicioso do Suricata (`100200` e `100201`). As de varredura do Suricata (`100210` a `100212`, nível 6) e as de autenticação SSH (5760 nível 5, 5720 e 5763 nível 10) ficam abaixo do limiar. Se o cenário de brute force precisar acionar o SOAR, muda o `<level>` da integração ou o nível da regra custom da T26.
+Quais alertas acionam: as regras de brute force de SSH (`100300` e `100301`), que são as que o `block-ssh` responde. As regras de malware do Suricata (`100200` e `100201`) continuam no índice e no dashboard, mas não acionam o bloqueio de SSH. A varredura (`100210` a `100212`), a lista (`100310`, nível 6) e as built-in de autenticação (5760/5720/5763) ficam fora da resposta.
 
 ## Notas
 

@@ -22,6 +22,8 @@ A máquina SOC roda a stack em Docker Compose e a máquina vítima é uma VM Lin
 
 Ordem de subida do ambiente completo, do host ao SOAR, em [`docs/guides/first-run.md`](docs/guides/first-run.md). O resumo de cada peça fica abaixo.
 
+A máquina SOC precisa de `curl`, `jq`, `openssh-client`, `ssh-keygen`, `base64`, `setsid`, `cloud-localds` e `virt-install`, além do Docker CE. A rede do libvirt e a VM vêm antes da stack do Wazuh, porque o manager publica 1514, 1515 e 55000 em `192.168.122.1`.
+
 A stack da máquina SOC fica em `configs/wazuh/`:
 
 ```bash
@@ -48,7 +50,7 @@ A orquestração de resposta (Shuffle) também sobe separada, a partir de `confi
 | Pasta | Conteúdo |
 |---|---|
 | `ROADMAP.md` | Plano: decisões, arquitetura, atividades por semana, riscos |
-| `docs/` | Painel de status, relatórios, guias e perguntas em aberto |
-| `configs/` | Configurações por serviço: `suricata/`, `wazuh/`, `shuffle/` |
-| `scripts/` | `vm/` (VM vítima e agente), `attacks/` (nmap, hydra), `demo/` |
+| `docs/` | Painel de status, relatórios, guias, decisões, arquitetura, revisão e perguntas em aberto |
+| `configs/` | Configurações por serviço: `suricata/`, `wazuh/` (inclui dashboards), `shuffle/` |
+| `scripts/` | `vm/`, `attacks/`, `demo/`, `shuffle/`, `wazuh/`, `checks/` e `media/` |
 | `assets/` | prints em `assets/prints/` (versionados) e artefatos grandes (pcaps, vídeo) fora do git |

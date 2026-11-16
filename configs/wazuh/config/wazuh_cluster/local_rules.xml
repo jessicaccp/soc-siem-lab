@@ -6,10 +6,11 @@
   nunca veria o ataque a tempo. O ignore de 120 s evita uma rajada de alertas
   quando a mesma origem continua tentando.
 
-  100310 alerta quando um login bem-sucedido vem de um IP da lista de
-  indicadores (etc/lists/attacker-ips). A falha de autenticação fica na
-  contagem do brute force acima; separar as duas evita uma rajada de alertas
-  por tentativa.
+  100310 alerta quando um login bem-sucedido do usuario victim vem de um IP da
+  lista de indicadores (etc/lists/attacker-ips). O nivel 6 e a restricao ao
+  usuario victim evitam que o login do usuario de resposta responder, que usa
+  o mesmo IP do host SOC, vire alerta critico. A falha de autenticacao fica na
+  contagem do brute force acima.
 -->
 <group name="custom,authentication_failures,">
 
@@ -35,9 +36,10 @@
     <group>brute_force,</group>
   </rule>
 
-  <rule id="100310" level="12">
+  <rule id="100310" level="6">
     <if_sid>5715</if_sid>
     <list field="srcip" lookup="address_match_key">etc/lists/attacker-ips</list>
+    <user>^victim$</user>
     <description>sshd: login bem-sucedido de IP na lista de indicadores - origem $(srcip)</description>
     <mitre>
       <id>T1078</id>
