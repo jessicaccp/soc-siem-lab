@@ -10,9 +10,10 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 
 - Última atualização: 15/11/2026
 - Concluídas: 52 de 56
-- Semana atual: 10 (30/11/2026), polimento
-- Pendente da semana: T43 (P1, spike planejado para 16/11 a 29/11); parciais: T46 (reboot do host), T51 (narração) e T55 (validação física)
-- Próxima atividade: T43 (P1, opcional, exploit ao vivo com Metasploit)
+- Conformidade: 0 de 9 (C01 a C09, fase de 16/11 a 04/12/2026)
+- Semana atual: 10 (concluída em 15/11/2026); fase de conformidade em seguida
+- Pendente: T43 (P1, spike planejado); C01 a C09; parciais T46 (reboot do host), T51 (narração) e T55 (validação física)
+- Próxima atividade: C01, após aprovação do plano de revisão
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -124,3 +125,17 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T54 | Testes finais de workflows e regras | P0 | done | [T54](reports/T54-final-tests.md) |
 | T55 | Preparar o ambiente da apresentação final | P0 | partial | [T55](reports/T55-presentation-env.md) |
 | T56 | Preparar respostas para perguntas prováveis | P0 | done | [T56](reports/T56-faq.md) |
+
+## Fase de conformidade (16/11 a 04/12/2026): 0/9
+
+| ID | Atividade | Prioridade | Status | Plano |
+|---|---|---|---|---|
+| C01 | Corrigir a semântica da resposta e a regra 100310 | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
+| C02 | Fechar os relatórios semanais e a convenção por atividade | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
+| C03 | Corrigir a documentação e os donos da informação | P1 | pendente | [Revisão](reviews/2026-11-project-review.md) |
+| C04 | Ordem de subida no clone limpo e idempotência da VM | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
+| C05 | Importação idempotente do workflow do Shuffle | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
+| C06 | Cold start do Shuffle e líder do orborus | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
+| C07 | Estabilidade do ambiente completo e limites | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |
+| C08 | Tratamento de erros, idempotência e dependências | P1 | pendente | [Revisão](reviews/2026-11-project-review.md) |
+| C09 | Teste de fumaça e fechamento das evidências | P0 | pendente | [Revisão](reviews/2026-11-project-review.md) |

@@ -75,6 +75,8 @@ Matriz de rastreabilidade entre o que o slide da disciplina exige e as atividade
 | Acompanhamento semanal: report individual | docs/reports/ e bullets de "Acompanhamento" (docs/README.md)                                                                         | todas   |
 | Apresentação das Soluções (05/12)         | T50, T51, T52, T55, T56                                                                                                              | 9, 10   |
 
+C01 a C09 não cobrem requisito novo: corrigem conformidade, reprodutibilidade e evidência das atividades já mapeadas. A T43 é aprofundamento P1 do NIDS e não entra na fase C.
+
 ---
 
 ## 3. Arquitetura da solução
@@ -140,6 +142,8 @@ Convenção de IDs: T## = atividade (T01 a T56); o ID é nominal, a ordem real d
 | Final  | 05/12 | Apresentação                  | todas                              | Apresentação entregue                                                          | vídeo como plano B                               |
 
 > **Execução real:** as semanas 4 a 10 foram concluídas em 15/11/2026, fora das datas planejadas acima. O painel `docs/status.md` é a fonte do status por atividade; esta seção mantém o plano original. A T43, única P1 restante, virou follow-up na janela de 16/11 a 29/11/2026.
+
+Fase de conformidade (C01 a C09), de 16/11 a 04/12/2026: correções de conformidade, reprodutibilidade, estabilidade e evidência apontadas pela revisão `docs/reviews/2026-11-project-review.md`. A fase não acrescenta requisito ao slide e tem prioridade sobre a T43.
 
 ### Semana 0 (28/08/2026): Definições iniciais
 
@@ -525,6 +529,26 @@ Formato por atividade: Semana, Ordem, Prioridade, Pré-requisitos, Descrição, 
 - Semana: 10. Ordem: 4. Prioridade: P0. Pré-requisitos: T44.
 - Descrição: rascunhar respostas curtas para: por que Wazuh (3 caixas do slide em um serviço), por que Suricata (alertas nativos + replay de pcap), como o SOAR executa ações (webhook, workflow, ssh), o que é replay de pcap, o que acontece num reboot, por que a solução roda em duas máquinas; deixar o documento em `docs/faq.md`.
 - Entregável: documento de respostas pronto para as perguntas prováveis da arguição.
+
+---
+
+## 6.1 Fase de conformidade (C01 a C09)
+
+Fase de correção aberta pela revisão de 15/11/2026 (`docs/reviews/2026-11-project-review.md`). Janela: 16/11 a 04/12/2026, antes da apresentação. Não cria requisito novo; corrige o que já foi planejado. A T43 é P1 e fica fora desta fase.
+
+| ID | Atividade | Prioridade | Pré-requisitos | Descrição | Entregável |
+|---|---|---|---|---|---|
+| C01 | Corrigir a semântica da resposta e a regra 100310 | P0 | T26, T27, T34 | Separar as regras de malware (100200/100201) do `block-ssh`, por filtro da integração ou ramo por `rule_id`; impedir 100310 em login do usuário `responder`; decidir e registrar a notificação/evidência do T34. | Regras e workflow ajustados; teste com malware e brute force; decisão no `docs/decisions.md` |
+| C02 | Fechar os relatórios semanais e a convenção por atividade | P0 | T53 | Criar o relatório próprio da T07 e um resumo dos 10 encontros com organização, evolução e papel individual. | Relatórios versionados; `docs/status.md` e `docs/README.md` atualizados |
+| C03 | Corrigir a documentação e os donos da informação | P1 | T44, T53 | Atualizar `AGENTS.md`, `README.md`, `docs/README.md`, `first-run.md`, `response.md`, `attacks.md`, `suricata-wazuh.md`, `dashboards.md`, `install-docker.md` e `demo-guide.md`; resolver a posse das portas e as fontes de verdade. | Documentação sem contradição e link check limpo |
+| C04 | Ordem de subida no clone limpo e idempotência da VM | P0 | T03, T05, T48, T49 | Subir a rede/VM antes do Wazuh ou trocar o bind de `192.168.122.1`; tornar `create-victim-vm.sh` idempotente; executar a subida completa do clone. | Clone limpo sobe, agente Active, `first-run.md` e `victim-vm.md` corretos |
+| C05 | Importação idempotente do workflow do Shuffle | P0 | T20, T34 | Corrigir trigger, branch e `hook_url` na importação, reiniciar o manager e verificar uma execução; resolver ou documentar a API de execuções. | `import-workflow.sh` idempotente, execução verificada, guia atualizado |
+| C06 | Cold start do Shuffle e líder do orborus | P0 | T18, T46 | Healthcheck/ordem/script de startup para o orborus; testar um cold start com execução sintética sem restart manual. | Cold start funcional e evidência da execução |
+| C07 | Estabilidade do ambiente completo e limites | P0 | T18, T44, T54 | Limites de memória, heaps e logging; `tenzir` fixado ou removido; `extra_hosts` morto; envelope suportado; replay completo limpo. | Compose ajustado e replay da T54 refeito sem restart do indexer |
+| C08 | Tratamento de erros, idempotência e dependências | P1 | T33, T34, T39, T48 | Checagem de status nos imports, restart do agente no setup, validação do `block-ip`, dependências de host, nomes fixos e shellcheck. | Scripts com erro explícito, entradas validadas e shellcheck limpo |
+| C09 | Teste de fumaça e fechamento das evidências | P0 | C01 a C08 | Criar `scripts/checks/smoke.sh` e checklist final; revalidar T49 e T54; registrar T46, T51 e T55 como pendências da apresentação. | Evidência final reproduzível e status coerente |
+
+C01 a C09 são a única fase nova. A T43 (Metasploit) continua P1 e não bloqueia a apresentação. Grafana continua opcional, sustentado pela figura da página 6 da T02.
 
 ---
 
