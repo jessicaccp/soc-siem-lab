@@ -9,10 +9,10 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 ## Resumo
 
 - Última atualização: 15/11/2026
-- Concluídas: 46 de 56
+- Concluídas: 47 de 56
 - Semana atual: 8 (16/11/2026), hardening e resiliência
-- Pendente da semana: T46 (reboot do host, manual) e T49 (clone limpo)
-- Próxima atividade: T49, versionar todas as configurações e validar o clone
+- Pendente da semana: T46 (reboot do host, manual)
+- Próxima atividade: T50, ensaio da demo ao vivo
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -106,7 +106,7 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T46 | Teste de resiliência da máquina SOC (reboot e stack) | P0 | partial | [T46](reports/T46-soc-resilience.md) |
 | T47 | Teste de resiliência da VM (reboot e reconexão do agente) | P0 | done | [T47](reports/T47-vm-resilience.md) |
 | T48 | Reduzir exposição da stack | P0 | done | [T48](reports/T48-exposure.md) |
-| T49 | Versionar todas as configurações | P0 | pendente | |
+| T49 | Versionar todas as configurações | P0 | done | [T49](reports/T49-versioning.md) |
 
 ## Semana 9 (23/11/2026): Ensaio e vídeo (0/3)
 
