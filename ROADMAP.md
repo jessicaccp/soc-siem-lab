@@ -68,7 +68,7 @@ Matriz de rastreabilidade entre o que o slide da disciplina exige e as atividade
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------- |
 | Projeto individual                        | T01, T02 (definições iniciais)                                                                                                       | 0       |
 | HIDS: coleta de logs de SO                | T09, T10 (agente + coleta de logs), T29 (simulação de ataques), T26, T27, T28, T40, T41 (regras)                                     | 2, 4, 7 |
-| NIDS: inspeção de pacotes e rede          | T12 (modo live), T13 (replay de pcap), T14, T16 e T15 (decoders e regras), T17 (validação)                                           | 2       |
+| NIDS: inspeção de pacotes e rede          | T12 (modo live), T13 (replay de pcap), T14, T16 e T15 (decoders e regras), T17 (validação); T43 (exploit ao vivo, opcional)          | 2, 7    |
 | SIEM: gestão de eventos de host e rede    | T06 (manager), T17 (eventos de rede no dashboard), T31 (visualização)                                                                | 1, 2, 5 |
 | SOAR: recebe alertas e executa ações      | T20, T21, T22 (integração Wazuh), T23, T34 e T38 (bloqueio real de IP), T36                                                          | 3, 6    |
 | Dashboards: exibição de eventos           | T30 (nativos), T31 (visualizações), T37 (dashboard único), via dashboard do Wazuh (fork do Kibana, ver D5); T32 (Grafana) é opcional | 5, 6    |
@@ -139,6 +139,8 @@ Convenção de IDs: T## = atividade (T01 a T56); o ID é nominal, a ordem real d
 | 10     | 30/11 | Polimento                     | T53 a T56                          | Nada em aberto no roadmap                                                      | Checklist final + ambiente validado              |
 | Final  | 05/12 | Apresentação                  | todas                              | Apresentação entregue                                                          | vídeo como plano B                               |
 
+> **Execução real:** as semanas 4 a 10 foram concluídas em 15/11/2026, fora das datas planejadas acima. O painel `docs/status.md` é a fonte do status por atividade; esta seção mantém o plano original. A T43, única P1 restante, virou follow-up na janela de 16/11 a 29/11/2026.
+
 ### Semana 0 (28/08/2026): Definições iniciais
 
 Objetivo: planejamento completo do projeto antes da implementação.
@@ -187,6 +189,8 @@ Atividades na ordem: T33 (P0): preparar o acesso SSH por chave à VM vítima; T3
 
 Atividades na ordem: T39 (P0): script de demo único; T40 (P0): analisar ruído e falsos negativos e ajustar as regras custom; T41 (P0): re-testar as regras e manter o changelog; T42 (P0): roteiro da demo; T43 (P1, opcional): Metasploit contra serviço vulnerável.
 
+Follow-up (16/11 a 29/11/2026): a T43 volta como spike P1, com o escopo revisado na seção 6. O critério de aceite da semana 7 já foi cumprido com o `demo.sh`; o spike não bloqueia a apresentação e só entra no roteiro se a detecção ao vivo funcionar.
+
 ### Acompanhamento 8 (16/11/2026): Hardening e resiliência
 
 Atividades na ordem: T44 (P0): documentar arquitetura final; T45 (P0): verificação técnica da arquitetura contra o ambiente real; T46 (P0): teste de resiliência da máquina SOC (reboot e stack); T47 (P0): teste de resiliência da VM (reboot e reconexão do agente); T48 (P0): reduzir exposição (bind localhost, firewall); T49 (P0): versionar configurações no git.
@@ -202,6 +206,8 @@ Atividades na ordem: T53 (P0): verificação final da documentação; T54 (P0): 
 ### Apresentação final (05/12/2026)
 
 Estrutura sugerida: contexto do problema, arquitetura, demo ao vivo ou vídeo (5 a 8 minutos), métricas, lições aprendidas, possíveis evoluções.
+
+Se a T43 fechar até 29/11/2026, ela entra como bloco opcional de 1 a 2 minutos (exploit ao vivo detectado pelo Suricata); o roteiro e o vídeo atuais não dependem dela.
 
 ---
 
@@ -309,7 +315,7 @@ Formato por atividade: Semana, Ordem, Prioridade, Pré-requisitos, Descrição, 
 
 #### T19: Configurar serviços frágeis na VM vítima
 - Semana: 3. Ordem: 2. Prioridade: P0. Pré-requisitos: T07.
-- Descrição: na VM, configurar sshd para permitir autenticação por senha; criar usuário de teste com senha fraca (ex.: usuario/teste123); instalar o Apache com uma página de teste; deixar documentado quais serviços estão expostos e por quê; (o serviço vulnerável vsftpd 2.3.4 fica para T43, semana 7). Antecipada da semana 4 para liberar a semana dos ataques.
+- Descrição: na VM, configurar sshd para permitir autenticação por senha; criar usuário de teste com senha fraca (ex.: usuario/teste123); instalar o Apache com uma página de teste; deixar documentado quais serviços estão expostos e por quê; (o serviço vulnerável vsftpd 2.3.4 fica para a T43, no follow-up). Antecipada da semana 4 para liberar a semana dos ataques.
 - Entregável: VM com SSH (senha fraca) e Apache acessíveis pela rede.
 
 #### T20: Criar o workflow 1 no Shuffle
@@ -435,10 +441,19 @@ Formato por atividade: Semana, Ordem, Prioridade, Pré-requisitos, Descrição, 
 - Descrição: escrever `docs/demo-guide.md`: passo a passo da apresentação com tempos, prints esperados e ordem das falas (arquitetura, decisões e demo técnica); incluir perguntas prováveis e respostas; ensaiar a sequência de fala.
 - Entregável: roteiro escrito e cronometrado.
 
-#### T43 (opcional): Metasploit contra serviço vulnerável
-- Semana: 7. Ordem: 5. Prioridade: P1. Pré-requisitos: T19, T12.
-- Descrição: se houver folga na semana: instalar o vsftpd 2.3.4 (versão com backdoor conhecida) na VM; instalar metasploit-framework na máquina SOC; executar o exploit vsftpd_234_backdoor; confirmar detecção no Suricata e/ou Wazuh (HIDS); se não der tempo, registrar a decisão de pular (a demo já cobre com hydra).
-- Entregável: exploit detectado (ou registro da decisão de pular).
+#### T43 (P1, follow-up): Metasploit contra serviço vulnerável
+- Semana: 7 (original), remanejada para follow-up depois da semana 10, na janela de 16/11 a 29/11/2026. Ordem: 5. Prioridade: P1. Pré-requisitos: T12, T19, T24.
+- Contexto: no acompanhamento, o professor sugeriu gerar o tráfego malicioso em vez de depender de pcaps prontos. O projeto já tem ataques ao vivo (nmap e hydra) e replay de pcap; falta um exploit ao vivo para a evidência de NIDS de malware/exploit. O plano assume que o exploit complementa o replay, não o substitui; o replay continua sendo o teste determinístico.
+- Escopo, com timebox de uma sessão (cerca de 90 minutos):
+  1. Regra local do Suricata para o backdoor do vsftpd. O ruleset ET Open baixado tem a assinatura `ET EXPLOIT VSFTPD Backdoor User Login Smiley` comentada, então ela não dispara por padrão. Versionar `configs/suricata/config/local.rules`, liberar o arquivo no `.gitignore` da config, incluí-lo com caminho absoluto em `rule-files` no `suricata.yaml` e recriar o container do Suricata.
+  2. Regra Wazuh 100220 (`^ET EXPLOIT`, nível 12) em `local_rules.xml`. A integração do Shuffle filtra por `rule_id` (100200, 100201, 100300, 100301), então a 100220 não aciona a resposta de SSH; decidir no relatório se ela fica nível 10 (só alerta) ou 12 (dashboard) e registrar.
+  3. Alvo: vsftpd 2.3.4 na VM vítima, compilado do source ou de um pacote antigo. Se o build no Ubuntu 22.04 falhar, usar Metasploitable2 em VM separada ou um container com vsftpd 2.3.4 na rede do libvirt, registrando o desvio no relatório.
+  4. Metasploit em container (`metasploitframework/metasploit-framework`) com `--network host`; executar `exploit/unix/ftp/vsftpd_234_backdoor`; confirmar o alerta ao vivo no Suricata e no Wazuh, sem replay.
+  5. Capturar print e log, medir o tempo e parar no timebox. Se a detecção não fechar, registrar a decisão de manter o replay e encerrar a atividade.
+- Entregável: exploit ao vivo detectado, regras versionadas e relatório; ou decisão registrada de manter o pcap.
+- Critério de aceite: um alerta de exploit (ET EXPLOIT/vsftpd) no índice, gerado por uma sessão Metasploit ao vivo, sem pcap, com print e log da sessão.
+- Fora de escopo: resposta automática para o exploit (o SOAR foi desenhado para brute force) e mudança no roteiro ou no vídeo antes de a detecção funcionar.
+- Riscos: build do vsftpd 2.3.4 no Ubuntu 22.04, memória do host (parar dashboard e Shuffle durante o spike), assinatura ET comentada e instabilidade do Metasploit em container. O timebox e o fallback acima são a mitigação.
 
 ### Semana 8: Hardening e resiliência
 
