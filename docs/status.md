@@ -97,7 +97,7 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T42 | Roteiro da demo | P0 | done | [T42](reports/T42-demo-script.md) |
 | T43 | Metasploit contra serviço vulnerável | P1 | pendente | Cortada por atraso (P1) |
 
-## Semana 8 (16/11/2026): Hardening e resiliência (4/6)
+## Semana 8 (16/11/2026): Hardening e resiliência (5/6)
 
 | ID | Atividade | Prioridade | Status | Relatório |
 |---|---|---|---|---|
@@ -108,7 +108,7 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T48 | Reduzir exposição da stack | P0 | done | [T48](reports/T48-exposure.md) |
 | T49 | Versionar todas as configurações | P0 | done | [T49](reports/T49-versioning.md) |
 
-## Semana 9 (23/11/2026): Ensaio e vídeo (1/3)
+## Semana 9 (23/11/2026): Ensaio e vídeo (2/3)
 
 | ID | Atividade | Prioridade | Status | Relatório |
 |---|---|---|---|---|
