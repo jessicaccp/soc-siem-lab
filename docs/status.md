@@ -12,8 +12,8 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 - Concluídas: 51 de 56
 - Conformidade: 9 de 9 (C01 a C09 concluídas)
 - Semana atual: 10 (concluída em 15/11/2026); fase de conformidade concluída
-- Pendente: T43 (P1, spike planejado); parciais T46 (reboot do host), T49 (subida completa do clone), T51 (narração) e T55 (validação física)
-- Próxima atividade: subida completa do clone limpo (T49/C09) e pendências da apresentação
+- Pendente: T43 (P1, spike planejado); parciais T46 (reboot), T49 (clone), T51 (narração) e T55 (sala)
+- Scripts de automação criados; T46/T49 aguardam execução; T51/T55 dependem de voz e sala
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -104,17 +104,17 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 |---|---|---|---|---|
 | T44 | Documentar a arquitetura final | P0 | done | [T44](reports/T44-architecture.md) |
 | T45 | Verificação técnica da documentação da arquitetura | P0 | done | [T45](reports/T45-architecture-check.md) |
-| T46 | Teste de resiliência da máquina SOC (reboot e stack) | P0 | partial | [T46](reports/T46-soc-resilience.md) |
+| T46 | Teste de resiliência da máquina SOC (reboot e stack) | P0 | partial | [T46](reports/T46-soc-resilience.md); `scripts/checks/reboot-test.sh` pronto, reboot manual pendente |
 | T47 | Teste de resiliência da VM (reboot e reconexão do agente) | P0 | done | [T47](reports/T47-vm-resilience.md) |
 | T48 | Reduzir exposição da stack | P0 | done | [T48](reports/T48-exposure.md) |
-| T49 | Versionar todas as configurações | P0 | partial | [T49](reports/T49-versioning.md); configuração e certificados ok, subida completa do clone pendente |
+| T49 | Versionar todas as configurações | P0 | partial | [T49](reports/T49-versioning.md); `scripts/checks/clone-run.sh` pronto, execução completa pendente |
 
 ## Semana 9 (23/11/2026): Ensaio e vídeo (2/3)
 
 | ID | Atividade | Prioridade | Status | Relatório |
 |---|---|---|---|---|
 | T50 | Ensaio da demo ao vivo | P0 | done | [T50](reports/T50-demo-rehearsal.md) |
-| T51 | Gravar vídeo de 3 a 5 minutos | P0 | partial | [T51](reports/T51-video.md) |
+| T51 | Gravar vídeo de 3 a 5 minutos | P0 | partial | [T51](reports/T51-video.md); `scripts/media/narrate.sh` e `docs/narration.txt` prontos, `edge-tts` ausente |
 | T52 | Preparar os slides | P0 | done | [T52](reports/T52-slides.md) |
 
 ## Semana 10 (30/11/2026): Polimento (3/4)
@@ -123,7 +123,7 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 |---|---|---|---|---|
 | T53 | Verificação final da documentação | P0 | done | [T53](reports/T53-docs-check.md) |
 | T54 | Testes finais de workflows e regras | P0 | done | [T54](reports/T54-final-tests.md) |
-| T55 | Preparar o ambiente da apresentação final | P0 | partial | [T55](reports/T55-presentation-env.md) |
+| T55 | Preparar o ambiente da apresentação final | P0 | partial | [T55](reports/T55-presentation-env.md); `scripts/checks/presentation.sh` cobre o host, sala manual |
 | T56 | Preparar respostas para perguntas prováveis | P0 | done | [T56](reports/T56-faq.md) |
 
 ## Fase de conformidade (16/11 a 04/12/2026): 9/9

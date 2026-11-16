@@ -172,4 +172,4 @@ A VM não tem firewall (o `ufw` não está instalado), então não há regra a l
 - O URI padrão do `virsh` para o usuário comum é `qemu:///session`, onde a rede `default` não existe. Usar `virsh -c qemu:///system` ou exportar `LIBVIRT_DEFAULT_URI=qemu:///system`. O script já exporta a variável.
 - Credenciais de teste (usuário e senha) estão no relatório `docs/reports/T05-create-vm.md`. São de ambiente de laboratório isolado na rede do libvirt.
 - O XML da rede não fixa `uuid`: o libvirt gera um na definição, para que o arquivo sirva a qualquer host.
-- O `create-victim-vm.sh` não derruba a rede `default`: se ela existir, usa a rede e a reserva atuais; só define e sobe se faltar. Se o domínio `victim` já existir, o script sai sem alterar nada, o que permite repetir a criação sem afetar outras VMs.
+- O `create-victim-vm.sh` não derruba a rede `default`: se ela existir, usa a rede e a reserva atuais; só define e sobe se faltar. Se o domínio `victim` já existir, o script sai sem alterar nada, o que permite repetir a criação sem afetar outras VMs. Com `VM_NAME`, `VM_IP` e `VM_MAC` diferentes, o script adiciona a reserva de DHCP da nova VM via `virsh net-update`.
