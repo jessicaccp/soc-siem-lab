@@ -7,7 +7,7 @@ Subir o Shuffle standalone na máquina SOC: UI em `http://localhost:3001`, API e
 ## Pré-requisitos
 
 - Docker CE com o plugin Compose (`install-docker.md`).
-- Portas 3001, 3443, 5001 e 9201 livres no host (a 9200 pertence ao indexer do Wazuh).
+- Portas 3001, 3443, 5001 e 9201 livres no loopback do host (a 9200 pertence ao indexer do Wazuh).
 - Cerca de 2 GB de RAM livres. O compose limita o heap do OpenSearch em 512 MB; o arquivo oficial pede 3 GB, que não cabem junto com o Wazuh e a VM (risco R4).
 
 ## Passos
@@ -42,7 +42,7 @@ docker compose logs -f backend
 ```bash
 docker compose ps --format '{{.Name}}\t{{.Status}}\t{{.Ports}}'
 # shuffle-backend     Up   0.0.0.0:5001->5001/tcp
-# shuffle-frontend    Up   0.0.0.0:3001->80/tcp, 0.0.0.0:3443->443/tcp
+# shuffle-frontend    Up   127.0.0.1:3001->80/tcp, 127.0.0.1:3443->443/tcp
 # shuffle-opensearch  Up   0.0.0.0:9201->9200/tcp
 # shuffle-orborus     Up
 
@@ -70,7 +70,7 @@ docker compose down           # remove os containers e a rede, mantém os dados
 rm -rf shuffle-database/*     # apaga o banco do Shuffle (usuário, workflows, execuções)
 ```
 
-Os containers de execução (`worker-<uuid>` e `Shuffle-Tools_1-2-0_<nó>_<execução>`) não são criados pelo compose: cada execução deixa um ou mais deles parados no host. A limpeza é `docker container prune -f`. A causa provável da acumulação e o teste pendente estão em `docs/open-questions.md`.
+Os containers de execução (`worker-<uuid>` e `Shuffle-Tools_1-2-0_<nó>_<execução>`) são criados pelo orborus. Com `CLEANUP=true` no compose e `SHUFFLE_CONTAINER_AUTO_CLEANUP=true` no `.env`, eles são removidos ao fim de cada execução; uma execução completa deixou zero containers (T48). Se sobrar algum após uma interrupção, `docker container prune -f` limpa.
 
 ## Modo de execução dos workers
 
@@ -148,13 +148,13 @@ O manager encaminha os alertas de nível 12 ou mais para o webhook do workflow. 
 ```xml
   <integration>
     <name>shuffle</name>
-    <hook_url>http://host.docker.internal:3001/api/v1/hooks/webhook_1f36d135-fcbe-514f-b61c-b33dc7d3f1fc</hook_url>
+    <hook_url>http://shuffle-frontend/api/v1/hooks/webhook_1f36d135-fcbe-514f-b61c-b33dc7d3f1fc</hook_url>
     <rule_id>100200,100201,100300</rule_id>
     <alert_format>json</alert_format>
   </integration>
 ```
 
-O `host.docker.internal` alcança a porta 3001 publicada na máquina SOC; o alias vem do `extra_hosts` do serviço `wazuh.manager` em `configs/wazuh/docker-compose.yml`. Para aplicar, recriar o container do manager:
+O `shuffle-frontend` entra na rede `wazuh_default` (external no compose do Shuffle), então o manager resolve o nome do container e chama a porta 80 interna; a publicação 3001 no host fica restrita ao loopback, para o navegador. A rede `wazuh_default` precisa existir: subir o Wazuh antes do Shuffle. Para aplicar, recriar o manager:
 
 ```bash
 cd configs/wazuh && docker compose up -d wazuh.manager
@@ -166,7 +166,7 @@ Conferência de alcance, sem disparar execução:
 
 ```bash
 docker exec wazuh-wazuh.manager-1 sh -c \
-  'curl -s -o /dev/null -w "%{http_code}\n" http://host.docker.internal:3001/'
+  'curl -s -o /dev/null -w "%{http_code}\n" http://shuffle-frontend/'
 # 200
 ```
 

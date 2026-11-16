@@ -12,24 +12,7 @@ Subir o Wazuh single-node (manager, indexer e dashboard) da máquina SOC a parti
 
 ## Portas e publicação
 
-| Porta | Serviço | Publicação no host | Usada por |
-|---|---|---|---|
-| 1514/tcp | Wazuh manager, eventos dos agentes | `0.0.0.0` | Agente da VM vítima (`victim-vm.md`) |
-| 1515/tcp | Wazuh manager, registro de agentes | `0.0.0.0` | Registro do agente |
-| 514/udp | Wazuh manager, syslog | `0.0.0.0` | Coleta por syslog |
-| 55000/tcp | Wazuh manager, API | `0.0.0.0` | Consultas e integrações |
-| 9200/tcp | Wazuh indexer | `127.0.0.1` | Uso interno da stack |
-| 443/tcp | Wazuh dashboard | `0.0.0.0` | Acesso pelo navegador |
-
-As publicações são as do `configs/wazuh/docker-compose.yml`. O endereço da máquina SOC na rede do laboratório é `192.168.122.1`, a ponte `virbr0` do libvirt; é o valor que o agente usa como `WAZUH_MANAGER`.
-
-A máquina SOC não tem firewall ativo (`firewalld`, `ufw`, `nftables` e `iptables` estão inativos), então as portas ficam abertas pela publicação do Docker, sem filtro por origem, e respondem também na interface `eth0` do WSL2. Restringir a origem à rede do laboratório está em `docs/open-questions.md` como pendência de hardening.
-
-Validação a partir da VM vítima, executada em 15/09/2026:
-
-```bash
-nmap -Pn -p 1514,1515,55000,443 192.168.122.1   # as quatro portas abertas
-```
+A tabela de portas, a origem que cada uma precisa e o estado do firewall ficam em [`docs/architecture.md`](../architecture.md), seção "Portas publicadas". O endereço da máquina SOC na rede do laboratório é `192.168.122.1`, a ponte `virbr0`; é o valor que o agente usa como `WAZUH_MANAGER`.
 
 ## Passos
 

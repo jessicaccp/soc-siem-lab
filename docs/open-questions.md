@@ -4,10 +4,10 @@ Registro de tudo que ainda não está decidido ou documentado no projeto. Pergun
 
 ## Em aberto
 
-- As portas do Wazuh estão publicadas em todas as interfaces da máquina SOC, porque não há firewall ativo no WSL2 (lista e publicação em `docs/guides/start-wazuh-stack.md`). Restringir a origem à rede do laboratório (`192.168.122.0/24`) exige decidir entre alterar os binds no compose e usar regras `DOCKER-USER`; a segunda opção mantém o acesso pelo navegador do Windows, que chega pela interface `eth0`. Decisão para a semana 8 (hardening).
-- Na T48, confirmar se prender o dashboard em `127.0.0.1` mantém o acesso pelo navegador do Windows. Hoje o acesso funciona por `localhost` do WSL2 e a porta 443 está publicada em todas as interfaces.
-- Cada execução do Shuffle deixa no host um container `worker-<uuid>` e um por nó do workflow (`Shuffle-Tools_1-2-0_...`). Em 15/11/2026 a base do Shuffle foi recriada e 89 containers parados foram removidos; a auto-limpeza continua desligada (`CLEANUP=false` no orborus) e a limpeza é manual, com `docker container prune -f`. O `.env` oficial do Shuffle v2.2.1 traz `SHUFFLE_CONTAINER_AUTO_CLEANUP=true`; testar na semana de hardening se ligar a variável remove os containers ao fim da execução.
+- O dashboard e o Shuffle ficaram publicados em `127.0.0.1` (T48). O acesso por `localhost` funciona no WSL2; confirmar no navegador do Windows, pelo encaminhamento de porta do WSL2, na T55.
 - Os índices de alertas do Wazuh não têm política de retenção e crescem com os replays e com os ataques de teste (o índice de 21/09 ficou com 46,2 mil alertas e 28,7 MB). Decidir na semana de hardening (T48 ou T49) se entra uma política de retenção (ISM) ou se a limpeza segue manual, com `DELETE wazuh-alerts-4.x-<data>`.
+
+- A importação do workflow do Shuffle em um banco novo gera um ID de webhook diferente, o `PUT` pode perder o trigger e o branch do webhook pode continuar apontando para o trigger antigo. Hoje a URL e o `source_id` são ajustados à mão. Na T49, tornar a importação idempotente: criar o workflow, ler o trigger, corrigir o branch e atualizar a integração sem intervenção manual, ou fixar o ID no banco.
 
 ## Resolvidas
 
@@ -21,4 +21,6 @@ Registro de tudo que ainda não está decidido ou documentado no projeto. Pergun
 
 8. Limiar do brute force: a regra custom 100300 eleva o brute force de sshd para nível 12 (5 falhas em 5 minutos, mesma origem) e a integração com o Shuffle continua em nível 12; as built-in 5763 e 5712 seguem em nível 10. A regra de lista de indicadores (100310) passou a alertar no login bem-sucedido de IP listado, para não repetir alerta a cada falha. Resolvida em 15/11/2026. Registrada em `docs/reports/T26-brute-force-rule.md` e `docs/reports/T27-check-ip-rule.md`; passa para `docs/decisions.md` quando o arquivo for criado na T35.
 
-- A importação do workflow do Shuffle em um banco novo gera um ID de webhook diferente e o `PUT` de um workflow existente pode perder o trigger (D14). Hoje a URL é copiada à mão para o `wazuh_manager.conf`. Na T49, tornar a importação idempotente: criar o workflow, ler o trigger e atualizar a integração sem intervenção manual, ou fixar o ID no banco.
+9. Exposição da stack: as portas de administração (443, 3001, 3443, 5001, 9201) ficaram no loopback, as portas do Wazuh para o agente (1514, 1515) e a API (55000) ficaram em `192.168.122.1`, e o syslog 514/udp foi removido. O scan a partir da VM mostra só 1514, 1515 e 55000. Resolvida em 15/11/2026, registrada em `docs/reports/T48-exposure.md`.
+
+10. Auto-limpeza dos containers de execução do Shuffle: `CLEANUP=true` no orborus e `SHUFFLE_CONTAINER_AUTO_CLEANUP=true` no `.env`. Uma execução sintética completa deixou zero workers; antes da correção, 232 containers parados derrubaram a VM por memória. Resolvida em 15/11/2026, registrada em `docs/reports/T48-exposure.md`.

@@ -29,7 +29,7 @@ set -a
 . "$REPO_DIR/configs/wazuh/.env"
 set +a
 token=$(curl -sk -u "wazuh-wui:$API_PASSWORD" -X POST \
-  "${WAZUH_API_URL:-https://localhost:55000}/security/user/authenticate" | jq -r .data.token)
+  "${WAZUH_API_URL:-https://192.168.122.1:55000}/security/user/authenticate" | jq -r .data.token)
 curl -sk -H "Authorization: Bearer $token" -X PUT \
-  "${WAZUH_API_URL:-https://localhost:55000}/syscheck?agents_list=001" >/dev/null
+  "${WAZUH_API_URL:-https://192.168.122.1:55000}/syscheck?agents_list=001" >/dev/null
 echo "syscheck scan requested for agent 001"
