@@ -6,6 +6,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 TEST_IP="${SMOKE_TEST_IP:-198.51.100.99}"
+SMOKE_VM="${SMOKE_VM:-victim}"
 MANAGER="$(docker ps --format '{{.Names}}' | grep -m1 'wazuh.manager' || true)"
 WF_FILE="$ROOT/configs/shuffle/workflows/brute-force-response.json"
 WF_ID="$(jq -r .id "$WF_FILE")"
@@ -29,7 +30,7 @@ done
 for name in wazuh.manager wazuh.indexer wazuh.dashboard shuffle-frontend shuffle-backend shuffle-orborus shuffle-opensearch; do
   check "container $name" "docker ps --format '{{.Names}}' | grep -qx '$name' || docker ps --format '{{.Names}}' | grep -q \"$name\""
 done
-check "vm victim running" "LIBVIRT_DEFAULT_URI=qemu:///system virsh domstate victim | grep -q running"
+check "vm $SMOKE_VM running" "LIBVIRT_DEFAULT_URI=qemu:///system virsh domstate \"$SMOKE_VM\" | grep -q running"
 
 printf '\n== Endpoints\n'
 check "indexer 200" "curl -sk -o /dev/null -w '%{http_code}' -u admin:SecretPassword https://localhost:9200/_cluster/health | grep -qx 200"

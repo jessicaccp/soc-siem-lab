@@ -17,5 +17,6 @@ Formato de cada guia: objetivo, pré-requisitos, passos, verificação.
 | `start-shuffle.md` | Shuffle standalone (SOAR): subida, portas, modo de execução, workflow de resposta e webhook (T18, T20) |
 | `dashboards.md` | Visões nativas do Wazuh, visualizações custom e importação dos saved objects (T30, T31) |
 | `response.md` | Conta de resposta, AR `block-ssh`, nó de bloqueio no Shuffle e teste do cenário (T33, T34, T36, T38) |
+| `automation.md` | Scripts de clone, reboot, apresentação, narração e smoke; ajustes e limites |
 
 Novos guias entram nesta tabela.

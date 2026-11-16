@@ -1,0 +1,11 @@
+Este é um ambiente SOC/SIEM open-source, montado para detectar ataques e responder automaticamente. A solução cobre as cinco camadas pedidas na disciplina: coleta de logs do sistema operacional, inspeção de tráfego de rede, gestão centralizada dos eventos, orquestração de resposta e dashboards.
+
+A máquina SOC roda Wazuh, Suricata e Shuffle em Docker Compose. A vítima é uma máquina virtual Linux, com o agente do Wazuh, sshd com autenticação por senha e um servidor web. O Suricata enxerga a ponte do libvirt e o tráfego que sai da própria máquina SOC.
+
+O fluxo começa no agente, que envia os eventos de sistema para o manager. O Suricata grava os alertas de rede em um arquivo que o Wazuh também lê. As regras classificam o evento e, quando o brute force passa do limiar, o alerta chega ao Shuffle. O workflow extrai o IP de origem, chama a API do Wazuh e dispara o Active Response, que bloqueia a porta vinte e dois por cento e oitenta segundos.
+
+Na demonstração, o hydra ataca o SSH da vítima com uma tarefa por vez. Na quinta falha, a regra do Wazuh sobe para o nível doze. O Shuffle recebe o alerta, executa o bloqueio e registra a ação. O hydra para de autenticar e termina sem encontrar a senha. O bloqueio expira sozinho e o agente continua conectado ao manager.
+
+O replay do pcap público do neris gera mais de mil alertas no índice. As regras de malware elevam cento e dezenove deles para o nível doze. A regra de ruído descarta as assinaturas internas do Suricata, que respondem por cerca de setenta e cinco por cento do replay.
+
+O dashboard reúne a severidade dos alertas, os IPs de origem, os eventos por agente e a linha do tempo. O resultado é um ambiente reproduzível, com detecção, evidência e resposta automática, e com as portas de administração restritas ao loopback e à rede do laboratório.

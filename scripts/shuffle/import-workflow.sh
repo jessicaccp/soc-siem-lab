@@ -13,6 +13,8 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SHUFFLE_DIR="$ROOT/configs/shuffle"
 WORKFLOW="${1:-$SHUFFLE_DIR/workflows/brute-force-response.json}"
 MANAGER_CONF="$ROOT/configs/wazuh/config/wazuh_cluster/wazuh_manager.conf"
+WAZUH_MANAGER_CONTAINER="${WAZUH_MANAGER_CONTAINER:-wazuh-wazuh.manager-1}"
+WAZUH_MANAGER_COMPOSE_DIR="${WAZUH_MANAGER_COMPOSE_DIR:-$ROOT/configs/wazuh}"
 TEST_IP="${SHUFFLE_TEST_IP:-198.51.100.73}"
 
 cd "$SHUFFLE_DIR"
@@ -125,9 +127,9 @@ say "Atualizando a integração do Wazuh"
 old_hook="$(grep -oE 'webhook_[0-9a-f-]+' "$MANAGER_CONF" | head -1 || true)"
 if [ "$old_hook" != "webhook_$TRIGGER" ]; then
   sed -i -E "s#webhook_[0-9a-f-]+#webhook_$TRIGGER#g" "$MANAGER_CONF"
-  (cd "$ROOT/configs/wazuh" && docker compose up -d --force-recreate wazuh.manager >/dev/null)
+  (cd "$WAZUH_MANAGER_COMPOSE_DIR" && docker compose up -d --force-recreate wazuh.manager >/dev/null)
   for _ in $(seq 1 40); do
-    docker exec wazuh-wazuh.manager-1 /var/ossec/bin/wazuh-control status 2>/dev/null |
+    docker exec "$WAZUH_MANAGER_CONTAINER" /var/ossec/bin/wazuh-control status 2>/dev/null |
       grep -q "wazuh-analysisd is running" && break
     sleep 3
   done

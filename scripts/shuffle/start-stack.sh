@@ -13,11 +13,12 @@ set +a
 
 API="http://localhost:${BACKEND_PORT:-5001}"
 OS="https://localhost:9201"
+WAZUH_NETWORK="${WAZUH_NETWORK:-wazuh_default}"
 
 log() { printf '%s\n' "$*"; }
 
-docker network inspect wazuh_default >/dev/null 2>&1 ||
-  { log "rede wazuh_default ausente: suba o Wazuh antes do Shuffle"; exit 1; }
+docker network inspect "$WAZUH_NETWORK" >/dev/null 2>&1 ||
+  { log "rede $WAZUH_NETWORK ausente: suba o Wazuh antes do Shuffle"; exit 1; }
 
 log "subindo OpenSearch do Shuffle"
 docker compose up -d opensearch >/dev/null

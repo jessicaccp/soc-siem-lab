@@ -3,17 +3,17 @@
 # libvirt default network DHCP reservation and the cloud-init test user.
 set -euo pipefail
 
-VM_NAME=victim
+VM_NAME="${VM_NAME:-victim}"
 VM_DIR="${VM_DIR:-$HOME/vms}"
-BASE_IMAGE="$VM_DIR/jammy-server-cloudimg-amd64.img"
+BASE_IMAGE="${BASE_IMAGE:-$VM_DIR/jammy-server-cloudimg-amd64.img}"
 DISK="$VM_DIR/$VM_NAME.qcow2"
 SEED="$VM_DIR/$VM_NAME-seed.iso"
-DISK_SIZE=20G
-MEMORY_MB=2048
-VCPUS=2
-MAC=52:54:00:2b:1f:10
-IP=192.168.122.50
-VM_IP_TIMEOUT=300
+DISK_SIZE="${VM_DISK_SIZE:-20G}"
+MEMORY_MB="${VM_MEMORY_MB:-2048}"
+VCPUS="${VM_VCPUS:-2}"
+MAC="${VM_MAC:-52:54:00:2b:1f:10}"
+IP="${VM_IP:-192.168.122.50}"
+VM_IP_TIMEOUT="${VM_IP_TIMEOUT:-300}"
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 export LIBVIRT_DEFAULT_URI=qemu:///system
@@ -35,6 +35,12 @@ if ! virsh net-info default >/dev/null 2>&1; then
 fi
 if ! virsh net-info default 2>/dev/null | grep -q "Active:.*yes"; then
   virsh net-start default >/dev/null
+fi
+
+# Reserva de DHCP para uma VM que não seja a vítima padrão. A vítima padrão já
+# tem a reserva no XML da rede; as demais recebem a reserva aqui.
+if ! virsh net-dumpxml default | grep -q "mac='$MAC'"; then
+  virsh net-update default add ip-dhcp-host "<host mac='$MAC' name='$VM_NAME' ip='$IP'/>" --live --config >/dev/null
 fi
 
 qemu-img create -f qcow2 -F qcow2 -b "$BASE_IMAGE" "$DISK" "$DISK_SIZE" >/dev/null
