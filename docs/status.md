@@ -9,10 +9,10 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 ## Resumo
 
 - Última atualização: 15/11/2026
-- Concluídas: 42 de 56
-- Semana atual: 7 (09/11/2026), cenário end-to-end
-- Pendente da semana: T43 (P1, cortada por atraso)
-- Próxima atividade: T44, documentar a arquitetura final
+- Concluídas: 46 de 56
+- Semana atual: 8 (16/11/2026), hardening e resiliência
+- Pendente da semana: T46 (reboot do host, manual) e T49 (clone limpo)
+- Próxima atividade: T49, versionar todas as configurações e validar o clone
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -97,15 +97,15 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T42 | Roteiro da demo | P0 | done | [T42](reports/T42-demo-script.md) |
 | T43 | Metasploit contra serviço vulnerável | P1 | pendente | Cortada por atraso (P1) |
 
-## Semana 8 (16/11/2026): Hardening e resiliência (0/6)
+## Semana 8 (16/11/2026): Hardening e resiliência (4/6)
 
 | ID | Atividade | Prioridade | Status | Relatório |
 |---|---|---|---|---|
-| T44 | Documentar a arquitetura final | P0 | pendente | |
-| T45 | Verificação técnica da documentação da arquitetura | P0 | pendente | |
-| T46 | Teste de resiliência da máquina SOC (reboot e stack) | P0 | pendente | |
-| T47 | Teste de resiliência da VM (reboot e reconexão do agente) | P0 | pendente | |
-| T48 | Reduzir exposição da stack | P0 | pendente | |
+| T44 | Documentar a arquitetura final | P0 | done | [T44](reports/T44-architecture.md) |
+| T45 | Verificação técnica da documentação da arquitetura | P0 | done | [T45](reports/T45-architecture-check.md) |
+| T46 | Teste de resiliência da máquina SOC (reboot e stack) | P0 | partial | [T46](reports/T46-soc-resilience.md) |
+| T47 | Teste de resiliência da VM (reboot e reconexão do agente) | P0 | done | [T47](reports/T47-vm-resilience.md) |
+| T48 | Reduzir exposição da stack | P0 | done | [T48](reports/T48-exposure.md) |
 | T49 | Versionar todas as configurações | P0 | pendente | |
 
 ## Semana 9 (23/11/2026): Ensaio e vídeo (0/3)

@@ -16,7 +16,7 @@ Painel das 56 atividades, com o status e o link de cada relatório, em [`docs/st
 | SOAR | Shuffle | Execução de respostas automáticas |
 | Dashboards | Wazuh dashboard | Exibição de eventos |
 
-A máquina SOC roda a stack em Docker Compose e a máquina vítima é uma VM Linux monitorada. Arquitetura, decisões e cronograma em [`ROADMAP.md`](ROADMAP.md).
+A máquina SOC roda a stack em Docker Compose e a máquina vítima é uma VM Linux monitorada. Arquitetura final, portas e fluxo em [`docs/architecture.md`](docs/architecture.md); decisões e cronograma em [`ROADMAP.md`](ROADMAP.md).
 
 ## Como subir
 

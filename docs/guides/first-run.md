@@ -12,7 +12,7 @@ Subir o ambiente completo a partir de um clone limpo: as peças em containers na
 | Docker | Docker CE com o plugin Compose | `docker version && docker compose version` |
 | Grupos | usuário nos grupos `docker`, `kvm` e `libvirt` | `id -nG` |
 | Kernel | `vm.max_map_count` igual ou maior que 262144, exigência do indexer | `cat /proc/sys/vm/max_map_count` |
-| Memória | 8 GB recomendados. Medido com tudo no ar: Wazuh 2,4 GB (indexer 1,1, manager 1,1, dashboard 178 MB), Shuffle 2,3 GB (OpenSearch 1,8, Tenzir 0,4, backend e orborus 108 MB), Suricata 112 MB e a VM 2 GB | `free -h` |
+| Memória | 8 GB recomendados. Medido em 15/11/2026 com tudo no ar: Wazuh 2,2 GB (indexer 1,6, manager 378 MB, dashboard 225 MB), Shuffle 1,3 GB (OpenSearch 1,2, backend e orborus 91 MB), Tenzir 293 MB, Suricata 112 MB e a VM 1,5 a 2 GB | `free -h` |
 | Disco | 10 GB para as imagens, 20 GB para o disco da VM e 200 MB para os pcaps | `df -h /` |
 | Rede | internet na primeira subida: imagens, regras do Suricata, imagens de app do Shuffle e a cloud image da VM | `curl -sI https://github.com \| head -1` |
 
