@@ -11,8 +11,8 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 - Última atualização: 15/11/2026
 - Concluídas: 52 de 56
 - Semana atual: 10 (30/11/2026), polimento
-- Pendente da semana: T43 (P1, cortada); parciais: T46 (reboot do host), T51 (narração) e T55 (validação física)
-- Próxima atividade: nenhuma
+- Pendente da semana: T43 (P1, spike planejado para 16/11 a 29/11); parciais: T46 (reboot do host), T51 (narração) e T55 (validação física)
+- Próxima atividade: T43 (P1, opcional, exploit ao vivo com Metasploit)
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -95,7 +95,7 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T40 | Analisar ruído e falsos negativos e ajustar as regras custom | P0 | done | [T40](reports/T40-noise-analysis.md) |
 | T41 | Re-testar as regras e manter o changelog | P0 | done | [T41](reports/T41-rules-retest.md) |
 | T42 | Roteiro da demo | P0 | done | [T42](reports/T42-demo-script.md) |
-| T43 | Metasploit contra serviço vulnerável | P1 | pendente | Cortada por atraso (P1) |
+| T43 | Metasploit contra serviço vulnerável | P1 | pendente | Spike P1 planejado (ROADMAP, T43) |
 
 ## Semana 8 (16/11/2026): Hardening e resiliência (5/6)
 

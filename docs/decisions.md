@@ -37,3 +37,11 @@ Registro das decisões que não são óbvias pelo código. Cada entrada tem a da
 **Decisão:** após rodar `scripts/shuffle/import-workflow.sh`, copiar a URL impressa para o `<hook_url>` da integração no `wazuh_manager.conf` e recriar o manager. O JSON do repositório é atualizado com o ID vigente para documentar o estado validado.
 
 **Consequências:** a importação em clone limpo tem um passo manual de troca de URL, documentado em `docs/guides/response.md` e `docs/guides/start-shuffle.md`. Um `PUT` de workflow pode perder o trigger; a importação que recria o workflow é a que registra o webhook.
+
+## D15: T43 como spike de exploit ao vivo (15/11/2026)
+
+**Contexto:** no acompanhamento, o professor sugeriu gerar o tráfego malicioso em vez de depender de pcaps prontos. O NIDS do projeto já tem ataques ao vivo (nmap e hydra) e replay de pcap, mas a evidência de exploit/malware vem só do replay.
+
+**Decisão:** manter a T43 como P1, em uma sessão de até 90 minutos, com alvo preferido vsftpd 2.3.4 na VM e fallback Metasploitable2 ou container com vsftpd 2.3.4. A detecção usa uma regra local do Suricata, porque a assinatura ET do vsftpd está comentada no ruleset baixado, e a regra 100220 no Wazuh. A 100220 fica fora da integração do Shuffle, que filtra por `rule_id`; o exploit não aciona a resposta de SSH. O replay continua no projeto como teste determinístico.
+
+**Consequências:** se a detecção ao vivo fechar, a T43 entra como bloco opcional de 1 a 2 minutos na demo e o replay deixa de ser a única evidência de exploit. Se não fechar, o relatório registra a decisão e o projeto atual segue sem mudança. O spike não altera a arquitetura nem o vídeo antes de validar.

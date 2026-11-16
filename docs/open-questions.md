@@ -5,9 +5,11 @@ Registro de tudo que ainda não está decidido ou documentado no projeto. Pergun
 ## Em aberto
 
 - O dashboard e o Shuffle ficaram publicados em `127.0.0.1` (T48). O acesso por `localhost` funciona no WSL2; confirmar no navegador do Windows, pelo encaminhamento de porta do WSL2, na T55.
-- Os índices de alertas do Wazuh não têm política de retenção e crescem com os replays e com os ataques de teste (o índice de 21/09 ficou com 46,2 mil alertas e 28,7 MB). Decidir na semana de hardening (T48 ou T49) se entra uma política de retenção (ISM) ou se a limpeza segue manual, com `DELETE wazuh-alerts-4.x-<data>`.
-
-- A importação do workflow do Shuffle em um banco novo gera um ID de webhook diferente, o `PUT` pode perder o trigger e o branch do webhook pode continuar apontando para o trigger antigo. Hoje a URL e o `source_id` são ajustados à mão. Na T49, tornar a importação idempotente: criar o workflow, ler o trigger, corrigir o branch e atualizar a integração sem intervenção manual, ou fixar o ID no banco.
+- Os índices de alertas do Wazuh não têm política de retenção e crescem com os replays e com os ataques de teste (o índice de 21/09 ficou com 46,2 mil alertas e 28,7 MB). A semana de hardening passou sem essa decisão; decidir até a apresentação (T55) se entra uma política de retenção (ISM) ou se a limpeza segue manual, com `DELETE wazuh-alerts-4.x-<data>`.
+- A importação do workflow do Shuffle em um banco novo gera um ID de webhook diferente, o `PUT` pode perder o trigger e o branch do webhook pode continuar apontando para o trigger antigo. Hoje a URL e o `source_id` são ajustados à mão. A T49 passou sem tornar a importação idempotente; fica como melhoria para um próximo ciclo, sem bloquear a apresentação. O procedimento manual está em D14.
+- T43: confirmar com o professor se a sugestão é complementar o replay com um exploit ao vivo ou substituir o replay. O plano assume complementar; o replay continua como teste determinístico.
+- T43: qual fallback usar se o build do vsftpd 2.3.4 no Ubuntu 22.04 falhar: Metasploitable2 em VM separada ou container com vsftpd 2.3.4 na rede do libvirt?
+- T43: a regra 100220 fica nível 10 (só alerta) ou 12 (dashboard), já que a integração do Shuffle filtra por `rule_id` e não a envia?
 
 ## Resolvidas
 
