@@ -65,7 +65,7 @@ Resumo dos 10 encontros de acompanhamento, com organização, evolução e papel
 ## Semana 10 (30/11/2026): polimento
 
 - Organização: checagem de documentação, testes finais, FAQ e plano da apresentação.
-- Evolução: 52 atividades concluídas, T54 revalidado e pendências parciais registradas; T53 a T56.
+- Evolução: 51 atividades concluídas, T54 revalidado, T49 partial e pendências parciais registradas; T53 a T56.
 - Papel individual: revisão final, FAQ e checklist da sala.
 
 ## Observações

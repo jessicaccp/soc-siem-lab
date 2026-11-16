@@ -111,4 +111,4 @@ Ataques saem da SOC e são vistos pelo Suricata.
 - O recurso mais apertado é a memória: heap do Shuffle em 512 MB e auto-limpeza dos workers.
 - O trigger do Shuffle muda ao recriar o banco; a importação precisa ser idempotente.
 - Próximos passos: Grafana, Metasploit e retenção de índices.
-- O ambiente está reproduzível a partir de um clone limpo.
+- A configuração está versionada; o clone limpo passou em configuração e certificados, com a subida completa da VM/agente como pendência da T49.

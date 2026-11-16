@@ -92,7 +92,9 @@ done
 check "execução FINISHED" "[ '$status' = 'FINISHED' ]"
 check "AR blocked" "[ '$blocked' = 'blocked' ]"
 
-docker rm -f $(docker ps -aq --filter 'name=Shuffle-Tools') $(docker ps -aq --filter 'name=worker-') $(docker ps -aq --filter 'name=shuffle-subflow') >/dev/null 2>&1 || true
+for filter in 'name=Shuffle-Tools' 'name=worker-' 'name=shuffle-subflow'; do
+  docker ps -aq --filter "$filter" | xargs -r docker rm -f >/dev/null 2>&1 || true
+done
 after=$(docker ps -a --format '{{.Names}}' | grep -cE 'Shuffle-Tools|worker-|shuffle-subflow' || true)
 printf 'workers antes: %s; depois: %s (o subflow de health pode reaparecer)\n' "$before" "$after"
 
