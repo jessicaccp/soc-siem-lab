@@ -23,7 +23,7 @@ O script:
 - cria o usuário `responder` com senha bloqueada e `authorized_keys` com a chave;
 - instala `/usr/local/sbin/block-ip` (bloqueio manual de `tcp/22`) e libera só esse comando no `sudo` sem senha, via `/etc/sudoers.d/soc-response`;
 - instala `/var/ossec/active-response/bin/block-ssh`, o script que o Wazuh executa;
-- desliga a verificação de CA do agente (`<ca_verification>no</ca_verification>`), necessária para um script de AR próprio.
+- desliga a verificação de CA do agente (`<ca_verification>no</ca_verification>`), necessária para um script de AR próprio, e reinicia o agente para aplicar a configuração.
 
 A chave privada nunca vai ao git. O teste do acesso:
 
@@ -37,11 +37,11 @@ Já versionada em `configs/wazuh/`:
 
 | Item | Arquivo | O que faz |
 |---|---|---|
-| Regra 100300 | `config/wazuh_cluster/local_rules.xml` | 5 falhas de SSH em 5 min, nível 12, aciona a resposta |
+| Regras 100300 e 100301 | `config/wazuh_cluster/local_rules.xml` | 5 falhas de SSH em 5 min, nível 12, acionam a resposta |
 | Comando `block-ssh` | `config/wazuh_cluster/wazuh_manager.conf` | declara o executável do AR |
-| Active Response | `config/wazuh_cluster/wazuh_manager.conf` | regra 100300, `location local`, timeout 180 |
+| Active Response | `config/wazuh_cluster/wazuh_manager.conf` | regras 100300 e 100301, `location local`, timeout 180 |
 | Comando no agente | `config/wazuh_cluster/agent.conf` | declara o comando no grupo `default` |
-| Integração Shuffle | `config/wazuh_cluster/wazuh_manager.conf` | envia 100200, 100201 e 100300 ao webhook |
+| Integração Shuffle | `config/wazuh_cluster/wazuh_manager.conf` | envia 100300 e 100301 ao webhook; malware fica no dashboard |
 
 O `block-ssh` bloqueia `tcp/22` e agenda a remoção em 180 s. O bloqueio total derrubaria a conexão do agente e impediria a própria remoção.
 
@@ -53,14 +53,7 @@ scripts/shuffle/import-workflow.sh
 
 O workflow `brute-force-response` tem três nós, na ordem `parse_alert`, `run_active_response` e `log_response`. O nó de resposta chama a API do Wazuh (`PUT /active-response?agents_list=001`) com o comando `!block-ssh` e o `srcip` do alerta. A senha usada é o valor padrão de laboratório de `configs/wazuh/.env.example`; em outra instalação, ajustar no nó.
 
-A importação imprime a URL do webhook. Copiar para o `<hook_url>` da integração em `configs/wazuh/config/wazuh_cluster/wazuh_manager.conf` e recriar o manager:
-
-```bash
-cd configs/wazuh
-docker compose up -d --force-recreate wazuh.manager
-```
-
-O ID do trigger muda quando o banco do Shuffle é recriado (D14).
+A importação alinha o workflow ao usuário e à organização atuais, corrige o branch do webhook, registra o hook, atualiza o `<hook_url>` em `configs/wazuh/config/wazuh_cluster/wazuh_manager.conf`, recria o manager quando a URL muda e valida uma execução sintética. O ID do trigger muda quando o banco do Shuffle é recriado; o script absorve isso (D14).
 
 ## 4. Testes
 
@@ -100,10 +93,12 @@ No manager e no Shuffle:
 
 ```bash
 docker exec wazuh-wazuh.manager-1 /var/ossec/bin/agent_control -l          # victim Active
-docker logs shuffle-backend --tail 20                                       # execução importada
+curl -s -H "Authorization: Bearer $SHUFFLE_DEFAULT_APIKEY" \
+  "http://localhost:5001/api/v1/workflows/$(jq -r .id configs/shuffle/workflows/brute-force-response.json)/executions" |
+  jq '.[0] | {status, results: [.results[] | {label: .action.label, status}]}'
 ```
 
-No Shuffle, a execução do alerta real mostra `parse_alert`, `run_active_response` e `log_response` em `SUCCESS`, com `status: blocked` e `affected: 001`.
+A execução do alerta real mostra `parse_alert`, `run_active_response` e `log_response` em `SUCCESS`, com `status: blocked` e `affected: 001`. A UI e o índice `workflowexecution-*` guardam a mesma execução; a API só responde depois do alinhamento de org/owner da importação.
 
 ## Limpeza
 
@@ -115,5 +110,6 @@ No Shuffle, a execução do alerta real mostra `parse_alert`, `run_active_respon
 ## Notas
 
 - Durante os 180 s de bloqueio, a máquina SOC não consegue abrir SSH na vítima, por desenho. O agente continua conectado porque só a porta 22 é filtrada.
-- O `block-ssh` também é disparado pela regra 100300 sem o Shuffle, como fallback (R7).
+- O `block-ssh` também é disparado pelas regras 100300 e 100301 sem o Shuffle, como fallback (R7).
 - O Shuffle usa heap de 512 MB no OpenSearch para caber junto com o Wazuh e a VM (D13).
+- A notificação da resposta é o registro da execução no Shuffle, sem e-mail ou chat externo no laboratório (D16). A regra 100310 é nível 6 e só casa o usuário `victim`.

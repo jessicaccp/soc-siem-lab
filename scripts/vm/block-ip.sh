@@ -11,6 +11,13 @@ if ! [[ "$ip" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
   echo "usage: block-ip block|unblock <ipv4>" >&2
   exit 2
 fi
+IFS=. read -r -a octets <<<"$ip"
+for octet in "${octets[@]}"; do
+  if [ "$octet" -gt 255 ]; then
+    echo "invalid IPv4 octet: $octet" >&2
+    exit 2
+  fi
+done
 if [ "$ip" = "127.0.0.1" ]; then
   echo "refusing to block loopback" >&2
   exit 2

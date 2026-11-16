@@ -66,12 +66,13 @@ Arquivo `configs/wazuh/config/wazuh_cluster/suricata_rules.xml`, montado em `/va
 | 100200 | 12 | Assinatura começando com `ET MALWARE` ou `ET TROJAN` |
 | 100201 | 12 | Categoria `A Network Trojan was detected` |
 | 100210 | 6 | Assinatura começando com `ET SCAN` |
+| 100290 | 0 | Assinatura interna começando com `SURICATA` (ruído) |
 | 100211 | 6 | Categoria `Detection of a Network Scan` |
 | 100212 | 6 | Categoria `Attempted Information Leak` |
 
 As regras próprias usam `type="pcre2"` nos campos, porque a sintaxe padrão dos campos (OS_Regex) não aceita alternância como `(MALWARE|TROJAN)`.
 
-O nível 12 é o `email_alert_level` do `ossec.conf`; sem e-mail configurado, o alerta só sai marcado com `mail: true`. O nível 12 é o limiar previsto para a resposta automática na semana 3.
+A 100290 descarta as assinaturas internas do Suricata, que respondem por cerca de 75% de um replay. O nível 12 é o `email_alert_level` do `ossec.conf`; sem e-mail configurado, o alerta só sai marcado com `mail: true`. A integração do Shuffle filtra por `rule_id`, não por nível; as regras de resposta são 100300 e 100301.
 
 ## Estado validado (21/09/2026)
 
