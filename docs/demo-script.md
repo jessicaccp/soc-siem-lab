@@ -52,3 +52,14 @@ Roteiro da apresentação final (T42). O guia de evidências e prints do ambient
 - O dashboard pode ser deixado aberto com o período de 7 dias para perguntas.
 
 Perguntas prováveis e respostas curtas ficam em `docs/faq.md` (T56).
+
+## Checklist do ambiente da apresentação
+
+Validar na sala, antes de começar:
+
+- Duas tomadas ou uma extensão para o host e o monitor; o adaptador de vídeo do projetor.
+- O host liga e a stack sobe em menos de 15 minutos; o dashboard responde em `https://localhost`.
+- O navegador abre o dashboard e o Shuffle; o vídeo `assets/demo.mp4` está no disco local, sem depender de rede.
+- A VM vítima sobe junto com o host e o agente fica Active; o `demo.sh` roda uma vez de ensaio.
+- Se a rede da sala isolar as máquinas, a demo roda no próprio host com a VM; não há dependência de internet para o cenário já preparado.
+- Plano B: vídeo local e prints; plano C: o AR nativo bloqueia mesmo sem o Shuffle.

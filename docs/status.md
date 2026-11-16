@@ -9,10 +9,10 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 ## Resumo
 
 - Última atualização: 15/11/2026
-- Concluídas: 49 de 56
-- Semana atual: 9 (23/11/2026), ensaio e vídeo
-- Pendente da semana: T46 (reboot do host, manual) e T51 (narração)
-- Próxima atividade: T53, verificação final da documentação
+- Concluídas: 52 de 56
+- Semana atual: 10 (30/11/2026), polimento
+- Pendente da semana: T43 (P1, cortada); parciais: T46 (reboot do host), T51 (narração) e T55 (validação física)
+- Próxima atividade: nenhuma
 
 ## Semana 0 (28/08/2026): Definições iniciais (2/2)
 
@@ -116,11 +116,11 @@ Status: `done` (concluída e aceita), `partial` (em andamento), `pendente` (não
 | T51 | Gravar vídeo de 3 a 5 minutos | P0 | partial | [T51](reports/T51-video.md) |
 | T52 | Preparar os slides | P0 | done | [T52](reports/T52-slides.md) |
 
-## Semana 10 (30/11/2026): Polimento (0/4)
+## Semana 10 (30/11/2026): Polimento (3/4)
 
 | ID | Atividade | Prioridade | Status | Relatório |
 |---|---|---|---|---|
-| T53 | Verificação final da documentação | P0 | pendente | |
-| T54 | Testes finais de workflows e regras | P0 | pendente | |
-| T55 | Preparar o ambiente da apresentação final | P0 | pendente | |
-| T56 | Preparar respostas para perguntas prováveis | P0 | pendente | |
+| T53 | Verificação final da documentação | P0 | done | [T53](reports/T53-docs-check.md) |
+| T54 | Testes finais de workflows e regras | P0 | done | [T54](reports/T54-final-tests.md) |
+| T55 | Preparar o ambiente da apresentação final | P0 | partial | [T55](reports/T55-presentation-env.md) |
+| T56 | Preparar respostas para perguntas prováveis | P0 | done | [T56](reports/T56-faq.md) |
