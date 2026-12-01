@@ -4,6 +4,9 @@
 # the stack, the agent, the custom rules and one synthetic SOAR execution.
 set -euo pipefail
 
+# libvirt traduz os rótulos; as verificações abaixo leem o texto em inglês.
+export LC_ALL=C
+
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 TEST_IP="${SMOKE_TEST_IP:-198.51.100.99}"
 SMOKE_VM="${SMOKE_VM:-victim}"
@@ -30,7 +33,7 @@ done
 for name in wazuh.manager wazuh.indexer wazuh.dashboard shuffle-frontend shuffle-backend shuffle-orborus shuffle-opensearch; do
   check "container $name" "docker ps --format '{{.Names}}' | grep -qx '$name' || docker ps --format '{{.Names}}' | grep -q \"$name\""
 done
-check "vm $SMOKE_VM running" "LIBVIRT_DEFAULT_URI=qemu:///system virsh domstate \"$SMOKE_VM\" | grep -q running"
+check "vm $SMOKE_VM running" "LIBVIRT_DEFAULT_URI=qemu:///system virsh domstate \"$SMOKE_VM\" | grep -c running >/dev/null"
 
 printf '\n== Endpoints\n'
 check "indexer 200" "curl -sk -o /dev/null -w '%{http_code}' -u admin:SecretPassword https://localhost:9200/_cluster/health | grep -qx 200"

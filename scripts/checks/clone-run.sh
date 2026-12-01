@@ -13,6 +13,9 @@
 #   KEEP_CLONE=1 scripts/checks/clone-run.sh   # keep the clone for inspection
 set -euo pipefail
 
+# libvirt traduz os rótulos; as verificações abaixo leem o texto em inglês.
+export LC_ALL=C
+
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 CLONE_DIR="${CLONE_DIR:-/tmp/soc-clone-run}"
 VM_NAME="${VM_NAME:-victim}"
@@ -38,8 +41,8 @@ preflight() {
   command -v docker >/dev/null || { echo "docker ausente" >&2; exit 1; }
   command -v virsh >/dev/null || { echo "virsh ausente" >&2; exit 1; }
   [ -d "$ROOT/.git" ] || { echo "não é um repositório git: $ROOT" >&2; exit 1; }
-  virsh domstate "$VM_NAME" | grep -q running || { echo "VM $VM_NAME não está rodando" >&2; exit 1; }
-  docker exec wazuh-wazuh.manager-1 /var/ossec/bin/agent_control -l 2>/dev/null | grep -q 'victim.*Active' ||
+  virsh domstate "$VM_NAME" | grep -c running >/dev/null || { echo "VM $VM_NAME não está rodando" >&2; exit 1; }
+  docker exec wazuh-wazuh.manager-1 /var/ossec/bin/agent_control -l 2>/dev/null | grep -c 'victim.*Active' >/dev/null ||
     { echo "agente victim não está Active no manager atual" >&2; exit 1; }
   docker volume inspect "$CURRENT_WAZUH_ETC_VOLUME" >/dev/null 2>&1 ||
     { echo "volume $CURRENT_WAZUH_ETC_VOLUME ausente" >&2; exit 1; }

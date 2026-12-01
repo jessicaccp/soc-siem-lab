@@ -3,6 +3,9 @@
 # libvirt default network DHCP reservation and the cloud-init test user.
 set -euo pipefail
 
+# libvirt traduz os rótulos; as verificações abaixo leem o texto em inglês.
+export LC_ALL=C
+
 VM_NAME="${VM_NAME:-victim}"
 VM_DIR="${VM_DIR:-$HOME/vms}"
 BASE_IMAGE="${BASE_IMAGE:-$VM_DIR/jammy-server-cloudimg-amd64.img}"
@@ -33,13 +36,13 @@ fi
 if ! virsh net-info default >/dev/null 2>&1; then
   virsh net-define "$REPO_DIR/scripts/vm/libvirt-default-network.xml" >/dev/null
 fi
-if ! virsh net-info default 2>/dev/null | grep -q "Active:.*yes"; then
+if ! virsh net-info default 2>/dev/null | grep -c "Active:.*yes" >/dev/null; then
   virsh net-start default >/dev/null
 fi
 
 # Reserva de DHCP para uma VM que não seja a vítima padrão. A vítima padrão já
 # tem a reserva no XML da rede; as demais recebem a reserva aqui.
-if ! virsh net-dumpxml default | grep -q "mac='$MAC'"; then
+if ! virsh net-dumpxml default | grep -c "mac='$MAC'" >/dev/null; then
   virsh net-update default add ip-dhcp-host "<host mac='$MAC' name='$VM_NAME' ip='$IP'/>" --live --config >/dev/null
 fi
 
@@ -63,7 +66,7 @@ virt-install \
 # nlmsg len"), so the address is taken from the network dnsmasq lease.
 reachable=0
 for _ in $(seq 1 $((VM_IP_TIMEOUT / 5))); do
-  if virsh net-dhcp-leases default 2>/dev/null | grep -q "$MAC" && ping -c 1 -W 2 "$IP" >/dev/null 2>&1; then
+  if virsh net-dhcp-leases default 2>/dev/null | grep -c "$MAC" >/dev/null && ping -c 1 -W 2 "$IP" >/dev/null 2>&1; then
     reachable=1
     break
   fi
