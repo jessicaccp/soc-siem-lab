@@ -25,10 +25,16 @@ cp .env.example .env
 docker compose up -d
 ```
 
-3. Baixar e habilitar as regras na primeira subida. O comando recarrega as regras em quente, sem reiniciar o container:
+3. Baixar e habilitar as regras na primeira subida. O arquivo `config/disable.conf` exclui as regras de decoder de modbus e dnp3, que usam eventos de app-layer ausentes no 7.0.17 e impedem o conjunto de carregar:
 
 ```bash
-docker exec --user suricata suricata suricata-update -f
+docker exec --user suricata suricata suricata-update -f --disable-conf /etc/suricata/disable.conf
+```
+
+O reload em quente precisa do `unix-command` habilitado, que esta config não traz; o conjunto novo entra no próximo start do container:
+
+```bash
+docker compose restart suricata
 ```
 
 4. Acompanhar o log até o engine iniciar (a carga das regras leva cerca de 40 segundos):
